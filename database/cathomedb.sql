@@ -24,13 +24,15 @@ CREATE TABLE `utente` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `nome` varchar(50) NOT NULL,
   `cognome` varchar(50) NOT NULL,
+  `data_nascita` DATE DEFAULT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
   `ruolo` enum('user','admin') DEFAULT 'user',
   `telefono` varchar(20) DEFAULT NULL,
   `cf` varchar(16) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`)
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `cf` (`cf`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -43,12 +45,13 @@ CREATE TABLE `utente` (
 CREATE TABLE `annuncio_gatto` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `nome` varchar(50) NOT NULL,
-  `razza` varchar(50) DEFAULT NULL,
+  `razza` enum('Europeo', 'Siamese', 'Persiano', 'Maine Coon', 'Siberiano', 'Meticcio', 'Altro', 'Sconosciuta') DEFAULT NULL,
   `sesso` enum('M','F') NOT NULL,
   `data_nascita` date NOT NULL,
-  `manto` varchar(50) DEFAULT NULL,
-  `occhi` varchar(30) DEFAULT NULL,
-  `taglia` varchar(20) DEFAULT NULL,
+  `manto` enum('Multicolore', 'Nero', 'Rosso', 'Bianco', 'Marrone', 'Tigrato') DEFAULT NULL,
+  `pelo` enum('Corto', 'Medio', 'Lungo'),
+  `occhi` enum('Verdi', 'Blu', 'Gialli', 'Ambra', 'Arancio', 'Marrone', 'Eterocromatici') DEFAULT NULL,
+  `taglia` enum('Piccola', 'Media', 'Grande') DEFAULT NULL,
   `descrizione` text NOT NULL,
   `status` enum('disponibile','non disponibile','adottato') DEFAULT 'disponibile',
   `id_utente_inseritore` int(11) DEFAULT NULL,
