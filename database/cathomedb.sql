@@ -1,0 +1,132 @@
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `cathome`
+--
+CREATE DATABASE IF NOT EXISTS `cathome` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `cathome`;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `utente`
+-- Contiene sia utenti 'user' che 'admin'.
+--
+
+CREATE TABLE `utente` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nome` varchar(50) NOT NULL,
+  `cognome` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `ruolo` enum('user','admin') DEFAULT 'user',
+  `telefono` varchar(20) DEFAULT NULL,
+  `cf` varchar(16) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `annuncio_gatto`
+-- Gestione delle schede dei gatti e tracciamento dell'admin inseritore.
+--
+
+CREATE TABLE `annuncio_gatto` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nome` varchar(50) NOT NULL,
+  `razza` varchar(50) DEFAULT NULL,
+  `sesso` enum('M','F') NOT NULL,
+  `data_nascita` date NOT NULL,
+  `manto` varchar(50) DEFAULT NULL,
+  `occhi` varchar(30) DEFAULT NULL,
+  `taglia` varchar(20) DEFAULT NULL,
+  `descrizione` text NOT NULL,
+  `status` enum('disponibile','non disponibile','adottato') DEFAULT 'disponibile',
+  `id_utente_inseritore` int(11) DEFAULT NULL,
+  `data_creazione` timestamp NOT NULL DEFAULT current_timestamp(),
+  `data_modifica` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `id_utente_inseritore` (`id_utente_inseritore`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `foto`
+-- Galleria immagini per ogni annuncio.
+--
+
+CREATE TABLE `foto` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_annuncio` int(11) NOT NULL,
+  `path` varchar(255) DEFAULT 'img/gatti/default.jpg',
+  `alt_text` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_annuncio` (`id_annuncio`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `richiesta_adozione`
+-- Collega Utenti e Gatti, include lo storico di gestione dell'admin.
+--
+
+CREATE TABLE `richiesta_adozione` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_utente` int(11) NOT NULL,
+  `id_annuncio` int(11) NOT NULL,
+  `id_admin_gestore` int(11) DEFAULT NULL,
+  `num_famiglia` int(11) DEFAULT NULL,
+  `disabilita_patologie` text DEFAULT NULL,
+  `allergia` text DEFAULT NULL,
+  `messaggio` text DEFAULT NULL,
+  `status` enum('pendente','accettata','rifiutata') DEFAULT 'pendente',
+  `data_creazione` timestamp NOT NULL DEFAULT current_timestamp(),
+  `data_modifica` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `id_utente` (`id_utente`),
+  KEY `id_annuncio` (`id_annuncio`),
+  KEY `id_admin_gestore` (`id_admin_gestore`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Limiti per le tabelle scaricate (Foreign Keys)
+--
+
+--
+-- Limiti per la tabella `annuncio_gatto`
+--
+ALTER TABLE `annuncio_gatto`
+  ADD CONSTRAINT `annuncio_gatto_ibfk_1` FOREIGN KEY (`id_utente_inseritore`) REFERENCES `utente` (`id`) ON DELETE SET NULL;
+
+--
+-- Limiti per la tabella `foto`
+--
+ALTER TABLE `foto`
+  ADD CONSTRAINT `foto_ibfk_1` FOREIGN KEY (`id_annuncio`) REFERENCES `annuncio_gatto` (`id`) ON DELETE CASCADE;
+
+--
+-- Limiti per la tabella `richiesta_adozione`
+--
+ALTER TABLE `richiesta_adozione`
+  ADD CONSTRAINT `richiesta_adozione_ibfk_1` FOREIGN KEY (`id_utente`) REFERENCES `utente` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `richiesta_adozione_ibfk_2` FOREIGN KEY (`id_annuncio`) REFERENCES `annuncio_gatto` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `richiesta_adozione_ibfk_3` FOREIGN KEY (`id_admin_gestore`) REFERENCES `utente` (`id`) ON DELETE SET NULL;
+
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
