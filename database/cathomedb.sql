@@ -21,7 +21,7 @@ USE `cathome`;
 --
 
 CREATE TABLE `utente` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(50) NOT NULL,
   `cognome` varchar(50) NOT NULL,
   `data_nascita` DATE DEFAULT NULL,
@@ -44,9 +44,9 @@ CREATE TABLE `utente` (
 --
 
 CREATE TABLE `annuncio_gatto` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(50) NOT NULL,
-  `razza` enum('Europeo', 'Siamese', 'Persiano', 'Maine Coon', 'Siberiano', 'Meticcio', 'Altro', 'Sconosciuta') NOT NULL,
+  `razza` enum('Europeo', 'Siamese', 'Persiano', 'Maine Coon', 'Siberiano', 'Meticcio', 'Altro', 'Sconosciuta') NOT NULL DEFAULT 'Sconosciuta',
   `sesso` enum('M','F') NOT NULL,
   `data_nascita` date NOT NULL,
   `manto` enum('Multicolore', 'Nero', 'Rosso', 'Bianco', 'Marrone', 'Tigrato') DEFAULT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE `annuncio_gatto` (
   `taglia` enum('Piccola', 'Media', 'Grande') DEFAULT NULL,
   `descrizione` text NOT NULL,
   `status` enum('disponibile','non disponibile','adottato') DEFAULT 'disponibile',
-  `id_utente_inseritore` int(11) DEFAULT NULL,
+  `id_utente_inseritore` int unsigned DEFAULT NULL,
   `data_creazione` timestamp NOT NULL DEFAULT current_timestamp(),
   `data_modifica` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
@@ -70,8 +70,8 @@ CREATE TABLE `annuncio_gatto` (
 --
 
 CREATE TABLE `foto` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `id_annuncio` int(11) NOT NULL,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `id_annuncio` int unsigned NOT NULL,
   `path` varchar(255) DEFAULT 'img/gatti/default.jpg',
   `alt_text` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -86,15 +86,15 @@ CREATE TABLE `foto` (
 --
 
 CREATE TABLE `richiesta_adozione` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `id_utente` int(11) NOT NULL,
-  `id_annuncio` int(11) NOT NULL,
-  `id_admin_gestore` int(11) DEFAULT NULL,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `id_utente` int unsigned NOT NULL,
+  `id_annuncio` int unsigned NOT NULL,
+  `id_admin_gestore` int unsigned DEFAULT NULL,
   `disabilita_patologie` text DEFAULT NULL,
   `allergia` enum('Sì', 'No') DEFAULT NULL,
   `desiderio` text DEFAULT NULL,
   `animali_passati` text DEFAULT NULL,
-  `veterinario`enum('Sì', 'No') DEFAULT NULL,
+  `veterinario` enum('Sì', 'No') DEFAULT NULL,
   `messaggio` text DEFAULT NULL,
   `status` enum('pendente','accettata','rifiutata') DEFAULT 'pendente',
   `data_creazione` timestamp NOT NULL DEFAULT current_timestamp(),
