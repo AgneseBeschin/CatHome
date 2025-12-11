@@ -1,0 +1,86 @@
+<section class="page-header" aria-labelledby="page-title">
+    <div class="container">
+        <h1 id="page-title" class="section-title">Adotta un gatto</h1>
+        <p class="text-center intro-text">
+            Vi presentiamo alcuni dei nostri gattini in cerca di famiglia: 
+            ognuno con la sua personalità, ma tutti pronti a donare amore e compagnia!
+        </p>
+    </div>
+</section>
+
+<section class="filters-section" aria-label="Filtra i gatti">
+    <div class="container">
+        <form action="gatti.php" method="GET" class="filter-bar">
+            
+            <div class="filter-group">
+                <label for="razza" class="sr-only">Razza</label>
+                <select name="razza" id="razza" class="filter-select">
+                    <option value="">Tutte le Razze</option>
+                    <option value="Europeo">Europeo</option>
+                    <option value="Siamese">Siamese</option>
+                    <option value="Persiano">Persiano</option>
+                    <option value="Maine Coon">Maine Coon</option>
+                    <option value="Siberiano">Siberiano</option>
+                    <option value="Meticcio">Meticcio</option>
+                    <option value="Altro">Altro</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="taglia" class="sr-only">Taglia</label>
+                <select name="taglia" id="taglia" class="filter-select">
+                    <option value="">Tutte le Taglie</option>
+                    <option value="Piccola">Piccola</option>
+                    <option value="Media">Media</option>
+                    <option value="Grande">Grande</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="pelo" class="sr-only">Pelo</label>
+                <select name="pelo" id="pelo" class="filter-select">
+                    <option value="">Tutti i Peli</option>
+                    <option value="Corto">Corto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Lungo">Lungo</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="occhi" class="sr-only">Occhi</label>
+                <select name="occhi" id="occhi" class="filter-select">
+                    <option value="">Tutti gli Occhi</option>
+                    <option value="Verdi">Verdi</option>
+                    <option value="Blu">Blu</option>
+                    <option value="Gialli">Gialli</option>
+                    <option value="Ambra">Ambra</option>
+                    <option value="Arancio">Arancio</option>
+                    <option value="Marrone">Marrone</option>
+                    <option value="Eterocromatici">Eterocromatici</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sesso" class="sr-only">Sesso</label>
+                <select name="sesso" id="sesso" class="filter-select">
+                    <option value="">Tutti i Sessi</option>
+                    <option value="M">Maschio</option>
+                    <option value="F">Femmina</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn-search">Cerca</button>
+                <a href="gatti.php" class="btn-reset">Rimuovi filtri</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="results-section" aria-label="Elenco gatti trovati">
+    <div class="container">
+        <div class="cat-grid">
+            [lista_gatti]
+        </div>
+    </div>
+</section>

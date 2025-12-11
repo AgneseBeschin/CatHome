@@ -1,0 +1,421 @@
+/* 1. VARIABILI GLOBALI */
+:root {
+    /* Palette Colori */
+    --col-dark: #1a1a2e;      /* Blu scuro Header/Footer */
+    --col-light: #d1f2f2;     /* Azzurro Breadcrumbs */
+    --col-accent: #5de2e7;    /* Azzurro acceso */
+    --col-pink: #e2b4e2;      /* Rosa */
+    --col-text: #333333;      /* Testo scuro */
+    --col-white: #ffffff;     /* Bianco puro */
+    --col-focus: #f1c40f;     /* Giallo */
+    --col-gray-bg: #f9f9f9;   /* Grigio chiaro per sfondi */
+    
+    /* Layout */
+    --width-max: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--col-text);
+    background-color: var(--col-white);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Per footer a fondo pagina */
+}
+
+/* 2. ACCESSIBILITÀ */
+.container {
+    max-width: var(--width-max);
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* Focus Visibile (AA) */
+a:focus, button:focus, input:focus {
+    outline: 3px solid var(--col-focus);
+    outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    background: var(--col-dark);
+    color: var(--col-white);
+    padding: 10px;
+    z-index: 999;
+    transition: top 0.3s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Helper per testo centrato */
+.text-center { text-align: center; }
+
+/* 3. HEADER (GRID LAYOUT)*/
+header {
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.main-header {
+    background-color: var(--col-dark);
+    color: var(--col-white);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+/* Sinistra: Auth */
+.header-left {
+    justify-self: start;
+    font-size: 0.95em;
+}
+.header-left a {
+    color: var(--col-white);
+    text-decoration: none;
+}
+.header-left a:hover {
+    text-decoration: underline;
+    color: var(--col-accent);
+}
+
+/* Centro: Menu */
+.header-center {
+    justify-self: center;
+}
+.header-center ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+.header-center a {
+    color: var(--col-white);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 6px; 
+    transition: background 0.3s;
+}
+.header-center a:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Stato Attivo (Sfondo Azzurro Chiaro) */
+.active-link {
+    background-color: var(--col-light) !important;
+    color: var(--col-dark) !important;
+}
+
+/* Destra: Dona */
+.header-right {
+    justify-self: end;
+}
+.btn-dona {
+    color: var(--col-white);
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+.btn-dona:hover {
+    background-color: var(--col-accent);
+    color: var(--col-dark);
+    border-color: var(--col-accent);
+}
+
+/* Breadcrumbs */
+.breadcrumbs-bar {
+    background-color: var(--col-light);
+    border-bottom: 1px solid #cceeee;
+    padding: 10px 0;
+    font-size: 0.9em;
+    color: #444;
+}
+
+.breadcrumbs-content {
+    width: 100%;
+    text-align: center; 
+    margin: 0 auto;
+    display: block;
+}
+
+/* 4. FOOTER*/
+footer {
+    background-color: var(--col-dark);
+    color: var(--col-white);
+    padding: 30px 0;
+    margin-top: auto;
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: var(--col-white);
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.footer-copyright {
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+/* 5. RESPONSIVE */
+@media (max-width: 768px) {
+    .header-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* 6. PAGINA GATTI: HEADER & INTRO */
+.page-header {
+    text-align: center;
+    padding: 40px 20px 20px 20px;
+    background-color: var(--col-white);
+}
+
+.section-title {
+    font-size: 2.2em;
+    color: var(--col-text);
+    margin-bottom: 15px;
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+.intro-text {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.6;
+}
+
+
+/* 7. BARRA DEI FILTRI */
+.filters-section {
+    background-color: var(--col-white);
+    padding: 20px 0 40px 0;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap; /* Fondamentale per mobile */
+    justify-content: center;
+    gap: 15px; /* Spazio tra i filtri */
+    align-items: center;
+}
+
+.filter-group {
+    position: relative;
+}
+
+.filter-select {
+    appearance: none; 
+    -webkit-appearance: none;
+    background-color: var(--col-white);
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding: 12px 40px 12px 20px; 
+    font-size: 1em;
+    color: var(--col-text);
+    cursor: pointer;
+    min-width: 140px;
+    transition: all 0.3s ease;
+    
+    /* Icona freccina custom */
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.filter-select:hover {
+    border-color: #999;
+    background-color: #fafafa;
+}
+
+.filter-select:focus {
+    border-color: var(--col-accent);
+    outline: 3px solid var(--col-focus);
+}
+
+/* Bottone Cerca */
+.btn-search {
+    background-color: var(--col-accent);
+    color: var(--col-dark);
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-search:hover {
+    background-color: #4cd1d6; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-search:active {
+    transform: translateY(1px);
+}
+
+.btn-reset {
+    display: inline-block;
+    background-color: transparent;
+    color: #666;
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    
+    font-size: 0.95em;
+    transition: all 0.3s;
+    margin-left: 10px; /* Spazio dal tasto Cerca */
+}
+
+.btn-reset:hover {
+    background-color: #eee;
+    color: #333;
+    border-color: #999;
+}
+
+
+/* 8. GRIGLIA E CARD GATTI */
+.results-section {
+    padding: 20px 0 60px 0;
+    background-color: var(--col-gray-bg); /* Sfondo leggermente grigio per far risaltare le card */
+}
+
+/* Grid Layout Responsivo */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+/* Card Component */
+.cat-card {
+    background-color: var(--col-white);
+    border-radius: 15px; 
+    overflow: hidden;    
+    border: 1px solid rgba(0,0,0,0.08); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.cat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    border-color: var(--col-accent);
+}
+
+/* Immagine */
+.cat-card figure {
+    margin: 0;
+    height: 250px; /* Altezza fissa per allineamento griglia */
+    position: relative;
+    background-color: #eee; 
+}
+
+.cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Taglia l'immagine per riempire il riquadro senza deformare */
+    display: block;
+}
+
+/* Footer Card (Nome e Sesso) */
+.cat-info {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-transform: capitalize;
+}
+
+.cat-info h2 {
+    margin: 0;
+    font-size: 1em; 
+}
+
+.cat-info a {
+    text-decoration: none;
+    color: inherit; 
+}
+
+.cat-info a:hover {
+    text-decoration: underline;
+}
+
+/* Varianti Colore per Sesso  */
+.cat-info.male {
+    background-color: var(--col-accent); 
+    color: var(--col-dark);
+}
+
+.cat-info.female {
+    background-color: var(--col-pink);
+    color: var(--col-dark);
+}
+
+.gender-icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Accessibilità testo nascosto */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
