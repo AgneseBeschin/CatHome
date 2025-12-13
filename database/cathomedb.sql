@@ -57,6 +57,9 @@ CREATE TABLE `annuncio_gatto` (
   `taglia` enum('Piccola', 'Media', 'Grande') DEFAULT NULL,
   `descrizione` text NOT NULL,
   `status` enum('disponibile','non disponibile','adottato') DEFAULT 'disponibile',
+  `sterilizzazione` BOOLEAN NOT NULL DEFAULT FALSE,
+  `microchip` BOOLEAN NOT NULL DEFAULT FALSE,
+  `vaccino` BOOLEAN NOT NULL DEFAULT FALSE,
   `id_utente_inseritore` int unsigned DEFAULT NULL,
   `data_creazione` timestamp NOT NULL DEFAULT current_timestamp(),
   `data_modifica` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
@@ -158,20 +161,14 @@ INSERT INTO `utente` (`username`, `nome`, `cognome`, `email`, `password`, `ruolo
 -- Popolamento della tabella `annuncio_gatto`
 --
 
-INSERT INTO `annuncio_gatto` (`nome`, `razza`, `sesso`, `data_nascita`, `manto`, `pelo`, `occhi`, `taglia`, `descrizione`, `status`, `id_utente_inseritore`) VALUES
--- Gatte Femmine (ID 1-4)
-('Lasagna', 'Meticcio', 'F', '2020-05-20', 'Rosso', 'Corto', 'Arancio', 'Media', 'Dolcissima gatta rossa in cerca di una casa tranquilla.', 'disponibile', 1),
-('Scoreggia', 'Persiano', 'F', '2022-01-15', 'Multicolore', 'Lungo', 'Gialli', 'Piccola', 'Piccola persiana molto riservata, ideale per persone pazienti.', 'disponibile', 1),
-('Bing Chilling', 'Siamese', 'F', '2023-08-01', 'Bianco', 'Corto', 'Blu', 'Media', 'Energica e giocherellona, ama saltare e arrampicarsi.', 'disponibile', 1),
-('Ciuppa', 'Meticcio', 'F', '2019-11-11', 'Tigrato', 'Medio', 'Verdi', 'Media', 'Gatta indipendente ma affettuosa, cerca adozione singola.', 'non disponibile', 1), -- Status 'non disponibile'
-
--- Gatti Maschi (ID 5-10)
-('Godzilla', 'Maine Coon', 'M', '2018-03-01', 'Marrone', 'Lungo', 'Ambra', 'Grande', 'Grande e maestoso, ma dal cuore tenero. Richiede spazio.', 'disponibile', 1),
-('Maurizio Costanzo', 'Europeo', 'M', '2016-07-25', 'Nero', 'Corto', 'Gialli', 'Media', 'Gatto nero di casa, tranquillo, cerca compagnia adulta.', 'disponibile', 1),
-('Pippo', 'Meticcio', 'M', '2024-02-05', 'Rosso', 'Corto', 'Eterocromatici', 'Piccola', 'Cucciolo giocherellone, si adatta facilmente. Occhi di colore diverso.', 'disponibile', 1),
-('Gerry Scotti', 'Siberiano', 'M', '2017-09-10', 'Tigrato', 'Lungo', 'Verdi', 'Grande', 'Gatto molto grande, adatto a famiglie con bambini. Amichevole.', 'disponibile', 1),
-('Schettino', 'Meticcio', 'M', '2021-04-04', 'Multicolore', 'Corto', 'Blu', 'Media', 'Può sembrare timido, ma molto coccolone una volta che prende fiducia.', 'adottato', 1), -- Status Adottato
-('C. Benso conte di Cavour', 'Europeo', 'M', '2015-10-02', 'Bianco', 'Medio', 'Gialli', 'Media', 'Anziano signore, cerca solo una poltrona e tante carezze.', 'disponibile', 1);
+INSERT INTO `annuncio_gatto` (`nome`, `razza`, `sesso`, `data_nascita`, `manto`, `pelo`, `occhi`, `taglia`, `descrizione`, `status`, `sterilizzazione`, `microchip`, `vaccino`, `id_utente_inseritore`) VALUES
+('Sunny', 'Europeo', 'M', '2020-06-15', 'Rosso', 'Corto', 'Ambra', 'Media', 'Sunny non è un gatto qualunque: è un vero artista della vita! Amante della spiaggia e della musica, passa le sue giornate a cavalcare le onde sulla sua tavola da surf o a comporre melodie al pianoforte. Quando vuole rilassarsi, costruisce castelli di sabbia perfetti. Cerca una famiglia attiva che ami il mare.', 'disponibile', 1, 1, 1, 1),
+('Chef Pepper', 'Meticcio', 'M', '2019-02-10', 'Multicolore', 'Lungo', 'Gialli', 'Grande', 'Ecco a voi Pepper, l''anima della festa! Di giorno è un raffinato chef specializzato in pizza artigianale e ama guidare la sua decappottabile lungo la costa. Di notte si trasforma nel DJ più richiesto della città. È un gatto di taglia grande con una personalità ancora più grande.', 'disponibile', 1, 1, 1, 1),
+('Leonardo', 'Europeo', 'M', '2024-01-20', 'Tigrato', 'Corto', 'Verdi', 'Piccola', 'Il piccolo Leonardo è un vero prodigio. Nonostante la tenera età, è già un campione di scacchi, un pittore espressionista di talento e pratica yoga ogni mattina. Cerca una casa stimolante dove poter coltivare il suo genio.', 'disponibile', 0, 1, 1, 1),
+('Winston', 'Persiano', 'M', '2018-11-05', 'Bianco', 'Lungo', 'Ambra', 'Media', 'Winston è un gatto di classe e cultura. Ama iniziare la giornata leggendo il "Daily Meow" con i suoi occhiali da lettura, per poi dedicarsi alla cura dei fiori in giardino. La sera sfoggia il suo talento nascosto: è un sushi chef professionista! Cerca un ambiente tranquillo e sofisticato.', 'disponibile', 1, 1, 1, 1),
+('Skye', 'Maine Coon', 'F', '2023-05-12', 'Multicolore', 'Medio', 'Verdi', 'Piccola', 'Skye è pura adrenalina! Non lasciatevi ingannare dal musetto dolce: questa gattina si lancia col paracadute, schiaccia a canestro come una pro dell''NBA e pesca la sua stessa cena in barca. È instancabile e cerca una famiglia sportiva pronta a portarla in ogni avventura.', 'disponibile', 1, 1, 1, 1),
+('Barney', 'Europeo', 'M', '2023-08-30', 'Multicolore', 'Corto', 'Gialli', 'Piccola', 'Barney è il coinquilino che tutti sognano. Indossa sempre il suo grembiule ed è un gran lavoratore: gestisce grigliate perfette, lavora al computer gestendo fogli Excel complessi e fa persino la spesa al supermercato scegliendo i prodotti migliori. Responsabile, serio, ma tenerissimo.', 'disponibile', 0, 1, 1, 1),
+('Maestro', 'Europeo', 'M', '2021-04-18', 'Tigrato', 'Corto', 'Verdi', 'Media', 'Un nome, una garanzia. Maestro è un''anima sensibile che cattura la bellezza della natura con la sua macchina fotografica e dirige orchestre sinfoniche nei teatri più prestigiosi. Nel tempo libero, adora lunghi bagni rilassanti con la sua paperella di gomma. Per veri intenditori.', 'disponibile', 1, 1, 1, 1);
 
 
 --
@@ -179,11 +176,40 @@ INSERT INTO `annuncio_gatto` (`nome`, `razza`, `sesso`, `data_nascita`, `manto`,
 --
 
 INSERT INTO `foto` (`id_annuncio`, `path`, `alt_text`) VALUES
-(1, 'img/gatti/lasagna_1.jpg', 'Gatta sdraiata sul prato al sole.'),
-(1, 'img/gatti/lasagna_2.jpg', 'Ritratto olio su tela della gatta.'),
-(5, 'img/gatti/godzilla_1.jpg', 'Gatto che si fa il bagno in una pozzanghera.'),
-(7, 'img/gatti/pippo_1.jpg', 'Gatto che beve del latte dalla ciotola');
+-- 1. Sunny (Gatto Rosso Surfista)
+(1, 'img/gatti/cat1.jpg', 'Gatto rosso tigrato che fa surf su un onda'),
+(1, 'img/gatti/cat2.jpg', 'Gatto rosso seduto che suona il pianoforte'),
+(1, 'img/gatti/cat3.jpg', 'Gatto rosso che costruisce un castello di sabbia in spiaggia'),
 
+-- 2. Chef Pepper (Gatto Smoking)
+(2, 'img/gatti/cat4.jpg', 'Gatto bianco e nero vestito da chef che impasta la pizza'),
+(2, 'img/gatti/cat5.jpg', 'Gatto con cappello da cuoco alla guida di una decappottabile'),
+(2, 'img/gatti/cat6.jpg', 'Gatto DJ con cuffie che suona alla console in discoteca'),
+
+-- 3. Leonardo (Gattino Rosso Genio)
+(3, 'img/gatti/cat7.jpg', 'Gattino rosso che gioca a scacchi contro un topolino'),
+(3, 'img/gatti/cat8.jpg', 'Gattino rosso artista che dipinge su una tela colorata'),
+(3, 'img/gatti/cat9.jpg', 'Gattino rosso che fa stretching yoga sul tappetino'),
+
+-- 4. Winston (Persiano Intellettuale)
+(4, 'img/gatti/cat10.jpg', 'Gatto persiano con occhiali che legge il giornale'),
+(4, 'img/gatti/cat11.jpg', 'Gatto persiano che annaffia i fiori in giardino'),
+(4, 'img/gatti/cat12.jpg', 'Gatto persiano vestito da chef di sushi che prepara i roll'),
+
+-- 5. Skye (Gattina Maine Coon Sportiva)
+(5, 'img/gatti/cat13.jpg', 'Gattina tricolore che si lancia con il paracadute'),
+(5, 'img/gatti/cat14.jpg', 'Gattina che schiaccia a canestro giocando a basket'),
+(5, 'img/gatti/cat15.jpg', 'Gattina in barca che pesca al tramonto'),
+
+-- 6. Barney (Gattino Tuttofare)
+(6, 'img/gatti/cat16.jpg', 'Gattino grigio con grembiule che cucina al barbecue'),
+(6, 'img/gatti/cat17.jpg', 'Gattino impiegato che lavora al computer in ufficio'),
+(6, 'img/gatti/cat18.jpg', 'Gattino che spinge un carrello della spesa pieno di cibo'),
+
+-- 7. Maestro (Gatto Fotografo e Musicista)
+(7, 'img/gatti/cat19.jpg', 'Gatto tigrato fotografo con una grande macchina fotografica'),
+(7, 'img/gatti/cat20.jpg', 'Gatto tigrato che fa il bagno nella vasca con la cuffia'),
+(7, 'img/gatti/cat21.jpg', 'Gatto tigrato in smoking che dirige un orchestra');
 
 --
 -- Popolamento della tabella `richiesta_adozione` (Esempi)
