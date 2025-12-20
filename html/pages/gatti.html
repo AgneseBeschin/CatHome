@@ -31,7 +31,7 @@
                     <option value="">Tutte</option>
                     <option value="cucciolo">Cucciolo</option>
                     <option value="adulto">Adulto</option>
-                    <option value="anziano">Senior</option>
+                    <option value="senior">Senior</option>
                 </select>
             </div>
 
@@ -53,6 +53,16 @@
                 </select>
             </div>
 
+            <div class="filter-group">
+                <label for="taglia">Taglia</label>
+                <select name="taglia" id="taglia">
+                    <option value="">Tutte</option>
+                    <option value="Piccola">Piccola</option>
+                    <option value="Media">Media</option>
+                    <option value="Grande">Grande</option>
+                </select>
+            </div>
+
             <div class="filter-actions">
                 <button type="submit" class="btn-filter-inline">Cerca</button>
                 <a href="gatti.php" class="reset-filter-inline">Resetta</a>
@@ -68,5 +78,10 @@
     </section>
 
 </main>
+
+<script>
+    // serve per passare i dati al JS, per visualizzare le opzioni disponibili quando si selezionano vari paramentri di ricerca
+    var catalogoGatti = [catalogo_js];
+</script>
 
 [footer]

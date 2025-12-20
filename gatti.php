@@ -61,10 +61,28 @@ $headerHTML = View::render('layout/header.html', [
 ]);
 $footerHTML = View::render('layout/footer.html');
 
+// --- LOGICA FILTRI DINAMICI ---
+// recuperiamo l'elenco di tutti i gatti disponibili con le loro proprietà
+// ci servirà per eliminare le opzioni non disponibili quando selezioniamo dei filtri di ricerca
+$queryCatalogo = "SELECT razza, sesso, taglia, pelo, data_nascita FROM annuncio_gatto WHERE status = 'disponibile'";
+$resCatalogo = Database::getInstance()->getConnection()->query($queryCatalogo);
+
+$catalogoGatti = [];
+while ($row = $resCatalogo->fetch_assoc()) {
+    // trasformiamo la data di nascita in categoria età ("cucciolo", "adulto", "senior")
+    $row['eta'] = $catModel->getAgeCategory($row['data_nascita']); 
+    unset($row['data_nascita']);
+    $catalogoGatti[] = $row;
+}
+
+// passiamo l'intero catalogo al JS come JSON
+$jsonCatalogo = json_encode($catalogoGatti);
+
 echo View::render('pages/gatti.html', [
     'header'             => $headerHTML,
     'footer'             => $footerHTML,
     'cat_list'           => $catListHTML,
-    'no_results_message' => $noResultsMessageHTML
+    'no_results_message' => $noResultsMessageHTML,
+    'catalogo_js'        => $jsonCatalogo
 ]);
 ?>

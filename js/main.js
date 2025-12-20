@@ -1,26 +1,26 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Gestione Dropdown Profilo
-    const profileBtn = document.getElementById("profileDropdownBtn");
-    const dropdown = document.getElementById("profileDropdown");
-
-    if(profileBtn && dropdown) {
-        
-        profileBtn.addEventListener('click', function() {
-            dropdown.classList.toggle("show");
-        });
-
-        profileBtn.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                dropdown.classList.toggle("show");
-            }
-        });
-
-        window.addEventListener('click', function(event) {
-            if (!event.target.matches('.profile-pic')) {
-                if (dropdown.classList.contains('show')) {
-                    dropdown.classList.remove('show');
-                }
+    
+    // gestione dello skip link (per tastiera)
+    var skipLink = document.querySelector('.skip-link');
+    if (skipLink) {
+        skipLink.addEventListener('click', function() {
+            var mainContent = document.getElementById('main-content');
+            if (mainContent) {
+                mainContent.setAttribute('tabindex', '-1');
+                mainContent.focus();
             }
         });
     }
+
+    // funzione per messaggi alert personalizzati
+    // possiamo aggiugere css bellino
+    window.mostraAlert = function(messaggio) {
+        alert(messaggio);
+    };
+
+    // validazione delle email
+    window.validaEmail = function(email) {
+        var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email);
+    };
 });

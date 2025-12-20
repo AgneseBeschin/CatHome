@@ -75,6 +75,25 @@ class CatModel {
         }
     }
 
+    public function getAgeCategory(string $birthDate): string {
+        try {
+            $dob = new DateTime($birthDate);
+            $now = new DateTime();
+            $diff = $now->diff($dob);
+            $years = $diff->y;
+
+            if ($years < 1) {
+                return "cucciolo"; // meno di 1 anno
+            } elseif ($years >= 1 && $years < 8) {
+                return "adulto";   // da 1 a 7 anni
+            } else {
+                return "senior";  // da 8 anni in su
+            }
+        } catch (Exception $e) {
+            return "adulto"; // default in caso di errore
+        }
+    }
+
     public function getCatById(int $id): ?array {
         $query = "
             SELECT g.*, f.path AS foto_path, f.alt_text 
