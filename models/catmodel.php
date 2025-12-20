@@ -1,38 +1,104 @@
 <?php
-require_once __DIR__ . '/../core/database.php';
+require_once __DIR__ . '/../core/Database.php';
 
 class CatModel {
     private $db;
 
     public function __construct() {
+        // Ottiene l'istanza singleton del database 
         $this->db = Database::getInstance()->getConnection();
     }
 
-    // Recupera tutti i gatti disponibili con una loro foto (se presente)
-    public function getGattiDisponibili() {
-        $cats = [];
+    public function getAvailableCats(array $filters = []): array {
+        $query = "
+            SELECT 
+                g.id, 
+                g.nome, 
+                g.razza, 
+                g.sesso, 
+                g.data_nascita, 
+                g.pelo,
+                g.taglia,
+                f.path AS foto_path, 
+                f.alt_text
+            FROM annuncio_gatto g
+            LEFT JOIN foto f ON g.id = f.id_annuncio
+            WHERE g.status = 'disponibile'
+        ";
         
-        // Subquery per prendere UNA sola foto per gatto (la prima inserita o con id più basso)
-        $sql = "SELECT 
-                    a.id, 
-                    a.nome, 
-                    a.sesso, 
-                    a.razza, 
-                    a.descrizione,
-                    (SELECT f.path FROM foto f WHERE f.id_annuncio = a.id LIMIT 1) as foto_path,
-                    (SELECT f.alt_text FROM foto f WHERE f.id_annuncio = a.id LIMIT 1) as foto_alt
-                FROM annuncio_gatto a 
-                WHERE a.status = 'disponibile' 
-                ORDER BY a.data_creazione DESC";
-        
-        $result = $this->db->query($sql);
+        $query .= " GROUP BY g.id ORDER BY g.data_creazione DESC";
 
-        if ($result && $result->num_rows > 0) {
-            while ($row = $result->fetch_assoc()) {
-                $cats[] = $row;
+        $stmt = $this->db->prepare($query);
+        
+        if (!$stmt->execute()) {
+            if (defined('Config::DEBUG_MODE') && Config::DEBUG_MODE) {
+                die("Errore query: " . $stmt->error);
+            }
+            return [];
+        }
+
+        $result = $stmt->get_result();
+        $cats = [];
+
+        // Elaborazione dati per la View
+        while ($row = $result->fetch_assoc()) {
+            
+            $row['eta_formattata'] = $this->calculateAge($row['data_nascita']);
+
+            if (empty($row['foto_path'])) {
+                $row['foto_path'] = 'img/gatti/default.jpg';
+                $row['alt_text'] = 'Foto non disponibile per ' . $row['nome'];
+            }
+
+            $row['sesso_label'] = ($row['sesso'] === 'M') ? 'Maschio' : 'Femmina';
+
+            $cats[] = $row;
+        }
+
+        $stmt->close();
+        return $cats;
+    }
+
+    private function calculateAge(string $birthDate): string {
+        try {
+            $dob = new DateTime($birthDate);
+            $now = new DateTime();
+            $diff = $now->diff($dob);
+
+            if ($diff->y > 0) {
+                return $diff->y . ($diff->y == 1 ? " anno" : " anni");
+            } elseif ($diff->m > 0) {
+                return $diff->m . ($diff->m == 1 ? " mese" : " mesi");
+            }
+        } catch (Exception $e) {
+            return "Età sconosciuta";
+        }
+    }
+
+    public function getCatById(int $id): ?array {
+        $query = "
+            SELECT g.*, f.path AS foto_path, f.alt_text 
+            FROM annuncio_gatto g
+            LEFT JOIN foto f ON g.id = f.id_annuncio
+            WHERE g.id = ?
+            LIMIT 1
+        ";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $cat = $result->fetch_assoc();
+
+        if ($cat) {
+            $cat['eta_formattata'] = $this->calculateAge($cat['data_nascita']);
+            if (empty($cat['foto_path'])) {
+                $cat['foto_path'] = 'img/gatti/default.jpg';
             }
         }
-        return $cats;
+
+        $stmt->close();
+        return $cat;
     }
 }
 ?>

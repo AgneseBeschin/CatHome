@@ -1,88 +1,70 @@
 <?php
+require_once __DIR__ . '/core/Config.php';
+require_once __DIR__ . '/core/View.php';
+require_once __DIR__ . '/models/catmodel.php';
 
-require_once 'core/config.php';
-require_once 'core/database.php';
-require_once 'core/view.php';
-require_once 'models/catmodel.php';
-
-// 1. Sessione
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// 2. Recupero Dati (Model)
 $catModel = new CatModel();
-$gatti = $catModel->getGattiDisponibili();
 
-// 3. Elaborazione Logica (Generazione lista HTML)
-$htmlLista = "";
+// Recupero Filtri 
+$filters = [
+    'razza'  => isset($_GET['razza']) ? trim($_GET['razza']) : null,
+    'sesso'  => isset($_GET['sesso']) ? trim($_GET['sesso']) : null,
+    'eta'    => isset($_GET['eta'])   ? trim($_GET['eta'])   : null,
+    'pelo'   => isset($_GET['pelo'])  ? trim($_GET['pelo'])  : null,
+    'taglia' => isset($_GET['taglia'])? trim($_GET['taglia']): null,
+];
+$filters = array_filter($filters, function($value) { return !empty($value); });
 
-// Fallback di prova se il DB è vuoto
-if (empty($gatti)) {
-    // Nota: simuliamo la struttura dati del DB per il fallback
-    $gatti = [
-        ['id' => 1, 'nome' => 'Godzilla', 'sesso' => 'M', 'foto_path' => null, 'foto_alt' => null],
-        ['id' => 2, 'nome' => 'Lasagna', 'sesso' => 'F', 'foto_path' => null, 'foto_alt' => null],
-        ['id' => 3, 'nome' => 'Bing Chilling', 'sesso' => 'F', 'foto_path' => null, 'foto_alt' => null],
-        ['id' => 4, 'nome' => 'Maurizio Costanzo', 'sesso' => 'M', 'foto_path' => null, 'foto_alt' => null]
-    ];
-}
+$cats = $catModel->getAvailableCats($filters);
 
+$catListHTML = "";
+$noResultsMessageHTML = "";
 
-foreach ($gatti as $gatto) {
-    // Se il DB ritorna un path, lo usiamo, altrimenti default
-    $imgSrc = !empty($gatto['foto_path']) ? $gatto['foto_path'] : 'img/gatti/default.jpg';
-    
-    // Se c'è un alt text nel DB lo usiamo, altrimenti generiamo uno standard
-    $altText = !empty($gatto['foto_alt']) ? htmlspecialchars($gatto['foto_alt']) : 'Foto di ' . htmlspecialchars($gatto['nome']);
-
-    // Preparazione dati per il template cat_card.html
-    $datiCard = [
-        'id' => $gatto['id'],
-        'nome' => htmlspecialchars($gatto['nome']),
-        'foto_path' => $imgSrc,
-        'alt_text' => $altText,
-        'classe_sesso' => ($gatto['sesso'] === 'M') ? 'male' : 'female',
-        'icona_sesso' => ($gatto['sesso'] === 'M') ? '&#9794;' : '&#9792;',
-        'label_sesso' => ($gatto['sesso'] === 'M') ? 'Maschio' : 'Femmina'
-    ];
-
-    $htmlLista .= View::render('components/cat_card.html', $datiCard);
-}
-
-// 4. Preparazione Header (Auth Links)
-$authLinks = '';
-if (isset($_SESSION['user_id'])) {
-    $authLinks = '<span>Ciao, ' . htmlspecialchars($_SESSION['user_nome']) . '</span> ' .
-                 '<a href="profilo.php">Il mio profilo</a> <span class="separator">/</span> ' .
-                 '<a href="logout.php"><span lang="en">Logout</span></a>';
+if (empty($cats)) {
+    // Messaggio Nessun Risultato 
+    $noResultsMessageHTML = '
+        <div class="no-results-box" role="alert">
+            <h3>Ops! Non c\'è traccia di micetti con questi super-poteri! 🐾</h3>
+            <p>Sembra che i nostri attuali ospiti felini non corrispondano ai criteri.</p>
+            <p><a href="gatti.php" style="color:var(--accent-color)">Resetta i filtri</a> e riprova!</p>
+        </div>';
 } else {
-    $authLinks = '<a href="login.php">Accedi / Registrati</a>';
+    foreach ($cats as $cat) {
+        $cardTemplatePath = 'components/cat_card.html';
+
+        $isMale = ($cat['sesso'] === 'M');
+        $sessoIcon = $isMale ? '&#9794;' : '&#9792;';   // Simboli maschio/femmina
+        $sessoCss  = $isMale ? 'sex-m' : 'sex-f';
+
+        $cardData = [
+            'id'             => $cat['id'],
+            'nome'           => htmlspecialchars($cat['nome']),
+            'eta_formattata' => htmlspecialchars($cat['eta_formattata']),
+            'foto_path'      => htmlspecialchars($cat['foto_path']),
+            'alt_text'       => htmlspecialchars($cat['alt_text']),
+            'sesso_icon'     => $sessoIcon,
+            'sesso_css'      => $sessoCss
+        ];
+        
+        $catListHTML .= View::render($cardTemplatePath, $cardData);
+    }
 }
 
-// 5. Render Header
+$breadcrumbsHTML = '<a href="index.php" lang="en">Home</a> <span aria-hidden="true">/</span> <strong>I nostri gatti</strong>';
 $headerHTML = View::render('layout/header.html', [
-    'auth_links' => $authLinks,
-    'active_home' => '',
-    'active_gatti' => 'active-link',
-    'active_dona' => ''
+    'breadcrumbs'    => $breadcrumbsHTML,
+    
+    // --- GESTIONE MENU ATTIVO ---
+    'active_home'    => '',        
+    'active_gatti'   => 'active',  
+    'active_gattile' => ''         
 ]);
+$footerHTML = View::render('layout/footer.html');
 
-// 6. Render Footer
-$footerHTML = View::render('layout/footer.html', []);
-
-// 7. Render Contenuto Pagina
-$pageContent = View::render('pages/gatti.html', [
-    'lista_gatti' => $htmlLista
-]);
-
-// 8. Output Finale
-echo View::render('layout/main.html', [
-    'page_title' => 'I nostri gatti - CatHome',
-    'meta_description' => 'Scopri i gatti disponibili per l\'adozione a Padova.',
-    'breadcrumb' => 'I nostri gatti',
-    'header_content' => $headerHTML,
-    'footer_content' => $footerHTML,
-    'page_content' => $pageContent
+echo View::render('pages/gatti.html', [
+    'header'             => $headerHTML,
+    'footer'             => $footerHTML,
+    'cat_list'           => $catListHTML,
+    'no_results_message' => $noResultsMessageHTML
 ]);
 ?>

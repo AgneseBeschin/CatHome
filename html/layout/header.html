@@ -1,30 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CatHome - Troviamo la tua metà felina</title>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
 <header>
-    <div class="main-header">
-        <div class="header-content container">
-            
-            <div class="header-left">
-                [auth_links]
+    <div class="header-container">
+        <a href="index.php" aria-label="Torna alla Home">
+            <img src="img/layout/logo.png" alt="CatHome Logo" class="logo-img icon-colored" />
+        </a>
+
+<nav class="main-nav" aria-label="Menu Principale">
+            <ul>
+                <li>
+                    <a href="index.php" class="[active_home]" lang="en">Home</a>
+                </li>
+                <li>
+                    <a href="gatti.php" class="[active_gatti]">I nostri gatti</a>
+                </li>
+                <li>
+                    <a href="chi_siamo.php" class="[active_gattile]">Il Gattile</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="dona.php" class="btn-donate">Dona ora</a>
+
+            <div class="user-area">
+                <img src="img/layout/profile.png" 
+                     alt="Menu Utente" 
+                     class="profile-pic icon-colored" 
+                     id="profileDropdownBtn" 
+                     role="button" 
+                     tabindex="0" />
+                
+                <div class="dropdown-menu" id="profileDropdown" aria-label="Sottomenu Utente">
+                    <a href="profilo.php">Il mio Profilo</a>
+                    <a href="logout.php" lang="en">Logout</a>
+                </div>
             </div>
+        </div>
+    </div>
 
-            <nav class="header-center" aria-label="Menu principale">
-                <ul>
-                    <li>
-                        <a href="index.php" class="[active_home]">
-                            <span lang="en">Home</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="gatti.php" class="[active_gatti]">
-                            I nostri gatti
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="header-right">
-                <a href="dona.php" class="btn-dona [active_dona]">Dona ora</a>
-            </div>
-
+    <div class="breadcrumbs">
+        <div class="breadcrumbs-inner">
+            [breadcrumbs]
         </div>
     </div>
 </header>

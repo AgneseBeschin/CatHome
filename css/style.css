@@ -1,19 +1,22 @@
-/* 1. VARIABILI GLOBALI */
+/* =========================================
+   1. VARIABILI GLOBALI
+   ========================================= */
 :root {
-    /* Palette Colori */
-    --col-dark: #1a1a2e;      /* Blu scuro Header/Footer */
-    --col-light: #d1f2f2;     /* Azzurro Breadcrumbs */
-    --col-accent: #5de2e7;    /* Azzurro acceso */
-    --col-pink: #e2b4e2;      /* Rosa */
-    --col-text: #333333;      /* Testo scuro */
-    --col-white: #ffffff;     /* Bianco puro */
-    --col-focus: #f1c40f;     /* Giallo */
-    --col-gray-bg: #f9f9f9;   /* Grigio chiaro per sfondi */
+    --primary-text: #333333;
+    --footer-bg: #1f2937;
+    --accent-color: #aeefff;
+    --accent-hover: #45aec9;
     
-    /* Layout */
-    --width-max: 1200px;
+    --bg-light: #ecf0ef;         /* Sfondo generale pagina */
+    --white: #ffffff;
+    --border-color: #e5e7eb;     /* Grigio chiaro per bordi */
+    
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --max-width: 1200px;         
+    --header-height: 80px;
 }
 
+/* Reset Base */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,401 +24,474 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--col-text);
-    background-color: var(--col-white);
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--primary-text);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* Per footer a fondo pagina */
+    min-height: 100vh; 
 }
 
-/* 2. ACCESSIBILITÀ */
-.container {
-    max-width: var(--width-max);
-    margin: 0 auto;
-    padding: 0 20px;
-    width: 100%;
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
 }
 
-/* Focus Visibile (AA) */
+ul { list-style: none; }
+
+/* =========================================
+   2. ACCESSIBILITÀ
+   ========================================= */
+   
+/* Focus visibile */
 a:focus, button:focus, input:focus {
-    outline: 3px solid var(--col-focus);
+    outline: 4px solid var(--accent-color);
     outline-offset: 2px;
 }
 
-/* Skip Link */
+/* Skip Link (Salta al contenuto principale) */
 .skip-link {
     position: absolute;
     top: -50px;
     left: 0;
-    background: var(--col-dark);
-    color: var(--col-white);
-    padding: 10px;
-    z-index: 999;
+    background: var(--accent-color);
+    color: var(--footer-bg);
+    padding: 10px 15px;
+    z-index: 10001;
+    font-weight: bold;
+    border-radius: 0 0 5px 0;
     transition: top 0.3s;
 }
+
 .skip-link:focus {
     top: 0;
 }
 
-/* Helper per testo centrato */
-.text-center { text-align: center; }
-
-/* 3. HEADER (GRID LAYOUT)*/
+/* =========================================
+   3. HEADER & NAVIGAZIONE
+   ========================================= */
 header {
+    background-color: var(--footer-bg); 
     width: 100%;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 }
 
-.main-header {
-    background-color: var(--col-dark);
-    color: var(--col-white);
-    padding: 15px 0;
-}
-
-.header-content {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-}
-
-/* Sinistra: Auth */
-.header-left {
-    justify-self: start;
-    font-size: 0.95em;
-}
-.header-left a {
-    color: var(--col-white);
-    text-decoration: none;
-}
-.header-left a:hover {
-    text-decoration: underline;
-    color: var(--col-accent);
-}
-
-/* Centro: Menu */
-.header-center {
-    justify-self: center;
-}
-.header-center ul {
-    list-style: none;
-    display: flex;
-    gap: 15px;
-}
-.header-center a {
-    color: var(--col-white);
-    text-decoration: none;
-    font-weight: bold;
-    padding: 8px 18px;
-    border-radius: 6px; 
-    transition: background 0.3s;
-}
-.header-center a:hover {
-    background-color: rgba(255,255,255,0.1);
-}
-
-/* Stato Attivo (Sfondo Azzurro Chiaro) */
-.active-link {
-    background-color: var(--col-light) !important;
-    color: var(--col-dark) !important;
-}
-
-/* Destra: Dona */
-.header-right {
-    justify-self: end;
-}
-.btn-dona {
-    color: var(--col-white);
-    text-decoration: none;
-    font-weight: bold;
-    border: 1px solid rgba(255,255,255,0.4);
-    padding: 8px 15px;
-    border-radius: 4px;
-    transition: all 0.3s;
-}
-.btn-dona:hover {
-    background-color: var(--col-accent);
-    color: var(--col-dark);
-    border-color: var(--col-accent);
-}
-
-/* Breadcrumbs */
-.breadcrumbs-bar {
-    background-color: var(--col-light);
-    border-bottom: 1px solid #cceeee;
-    padding: 10px 0;
-    font-size: 0.9em;
-    color: #444;
-}
-
-.breadcrumbs-content {
-    width: 100%;
-    text-align: center; 
+.header-container {
+    max-width: var(--max-width);
     margin: 0 auto;
-    display: block;
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
 }
 
-/* 4. FOOTER*/
-footer {
-    background-color: var(--col-dark);
-    color: var(--col-white);
-    padding: 30px 0;
-    margin-top: auto;
-    text-align: center;
+/* --- LOGICA PER RICOLORARE ICONE PNG NERE --- */
+.icon-colored {
+    background-color: var(--accent-color); /* Il colore finale dell'icona */
+    
+    object-position: -9999px -9999px;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    
+    display: block; 
 }
 
-.footer-links {
-    list-style: none;
+.logo-img {
+    height: 40px;
+    width: 135px; 
+    -webkit-mask-image: url('../img/layout/logo.png');
+    mask-image: url('../img/layout/logo.png');
+}
+
+/* --- NAVIGAZIONE CENTRALE --- */
+.main-nav {
+    flex: 1;
     display: flex;
     justify-content: center;
+}
+
+.main-nav ul {
+    display: flex;
     gap: 30px;
-    margin-bottom: 20px;
 }
 
-.footer-links a {
-    color: var(--col-white);
-    text-decoration: none;
-    opacity: 0.9;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
-    opacity: 1;
-}
-
-.footer-copyright {
-    font-size: 0.85em;
-    opacity: 0.6;
-}
-
-/* 5. RESPONSIVE */
-@media (max-width: 768px) {
-    .header-content {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-    .footer-links {
-        flex-direction: column;
-        gap: 15px;
-    }
-}
-
-/* 6. PAGINA GATTI: HEADER & INTRO */
-.page-header {
-    text-align: center;
-    padding: 40px 20px 20px 20px;
-    background-color: var(--col-white);
-}
-
-.section-title {
-    font-size: 2.2em;
-    color: var(--col-text);
-    margin-bottom: 15px;
-    text-transform: uppercase; 
+.main-nav a {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--white); 
     letter-spacing: 1px;
-}
-
-.intro-text {
-    max-width: 800px;
-    margin: 0 auto;
-    font-size: 1.1em;
-    color: #555;
-    line-height: 1.6;
-}
-
-
-/* 7. BARRA DEI FILTRI */
-.filters-section {
-    background-color: var(--col-white);
-    padding: 20px 0 40px 0;
-}
-
-.filter-bar {
-    display: flex;
-    flex-wrap: wrap; /* Fondamentale per mobile */
-    justify-content: center;
-    gap: 15px; /* Spazio tra i filtri */
-    align-items: center;
-}
-
-.filter-group {
+    padding: 5px 0;
     position: relative;
 }
 
-.filter-select {
-    appearance: none; 
-    -webkit-appearance: none;
-    background-color: var(--col-white);
-    border: 1px solid #ccc;
-    border-radius: 25px;
-    padding: 12px 40px 12px 20px; 
-    font-size: 1em;
-    color: var(--col-text);
-    cursor: pointer;
-    min-width: 140px;
-    transition: all 0.3s ease;
-    
-    /* Icona freccina custom */
-    background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
-    background-repeat: no-repeat;
-    background-position: right 10px center;
+
+
+.main-nav a:hover { color: var(--accent-color); }
+.main-nav a:hover::after { width: 100%; }
+
+/* Stato Attivo */
+.main-nav a.active {
+    color: var(--accent-color); 
+    font-weight: 750;           /* Un po' più grassetto */
 }
 
-.filter-select:hover {
-    border-color: #999;
-    background-color: #fafafa;
+/* AZIONI A DESTRA (Dona + Profilo) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.filter-select:focus {
-    border-color: var(--col-accent);
-    outline: 3px solid var(--col-focus);
-}
-
-/* Bottone Cerca */
-.btn-search {
-    background-color: var(--col-accent);
-    color: var(--col-dark);
+.btn-donate {
+    background-color: var(--accent-color);
+    color: var(--footer-bg);
+    padding: 8px 20px;
+    border-radius: 10px;
     font-weight: bold;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 30px;
-    font-size: 1em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.btn-donate:hover {
+    background-color: var(--accent-hover);
+    color: var(--white);
+}
+
+/* DROPDOWN */
+.user-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
     cursor: pointer;
-    transition: background 0.3s, transform 0.1s;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.btn-search:hover {
-    background-color: #4cd1d6; 
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-.btn-search:active {
-    transform: translateY(1px);
-}
-
-.btn-reset {
-    display: inline-block;
-    background-color: transparent;
-    color: #666;
-    text-decoration: none;
-    padding: 12px 20px;
-    border: 1px solid #ccc;
-    border-radius: 25px;
     
-    font-size: 0.95em;
-    transition: all 0.3s;
-    margin-left: 10px; /* Spazio dal tasto Cerca */
+    -webkit-mask-image: url('../img/layout/profile.png');
+    mask-image: url('../img/layout/profile.png');
+    
+    border: 2px solid var(--accent-color); 
+    border-radius: 50%; 
+    background-color: var(--accent-color); 
+    transition: opacity 0.3s;
 }
 
-.btn-reset:hover {
-    background-color: #eee;
-    color: #333;
-    border-color: #999;
+.profile-pic:hover {
+    opacity: 0.8;
 }
 
-
-/* 8. GRIGLIA E CARD GATTI */
-.results-section {
-    padding: 20px 0 60px 0;
-    background-color: var(--col-gray-bg); /* Sfondo leggermente grigio per far risaltare le card */
+/* Menu a tendina */
+.dropdown-menu {
+    display: none; 
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    width: 160px;
+    overflow: hidden;
+    z-index: 1001;
 }
 
-/* Grid Layout Responsivo */
-.cat-grid {
+.dropdown-menu.show { display: block; }
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    color: var(--primary-text);
+    border-bottom: 1px solid var(--bg-light);
+}
+
+.dropdown-menu a:last-child { border-bottom: none; }
+.dropdown-menu a:hover {
+    background-color: var(--bg-light);
+}
+
+/* =========================================
+   4. BREADCRUMBS 
+   ========================================= */
+.breadcrumbs {
+    background-color: #e5e7eb; 
+    padding: 10px 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.breadcrumbs-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.breadcrumbs a { color: #4b5563; font-weight: 500; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs span { margin: 0 8px; color: #9ca3af; } 
+
+/* =========================================
+   5. FOOTER
+   ========================================= */
+footer {
+    background-color: var(--footer-bg);
+    color: #9ca3af;
+    padding-top: 4rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 30px;
+    /* 4 colonne su desktop, 1 su mobile */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
 }
 
-/* Card Component */
-.cat-card {
-    background-color: var(--col-white);
-    border-radius: 15px; 
-    overflow: hidden;    
-    border: 1px solid rgba(0,0,0,0.08); 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid rgba(0,0,0,0.05);
-    
+.footer-brand h2 {
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.footer-col h3 {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+}
+
+.footer-col ul li { margin-bottom: 0.8rem; }
+.footer-col a:hover { color: var(--accent-color); }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   6. I NOSTRI GATTI
+   ========================================= */
+
+.page-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    flex: 1; 
+}
+
+/* --- HEADER & TITOLI --- */
+.catalog-header {
+    text-align: center; 
+    margin-bottom: 30px;
+}
+.catalog-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-text);
+    margin-bottom: 10px;
+}
+.catalog-description {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #666;
+}
+
+/* --- BARRA FILTRI --- */
+.filters-top-bar {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 20px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+}
+
+.filter-form-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+    gap: 20px;
+    flex-wrap: wrap; 
+}
+
+.filter-group {
     display: flex;
     flex-direction: column;
 }
 
-.cat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
-    border-color: var(--col-accent);
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--primary-text);
+    margin-left: 10px;
 }
 
-/* Immagine */
-.cat-card figure {
-    margin: 0;
-    height: 250px; /* Altezza fissa per allineamento griglia */
+.filter-group select {
+    padding: 10px 20px;
+    border-radius: 10px; 
+    border: 1px solid #d1d5db;
+    background-color: var(--bg-light);
+    cursor: pointer;
+    min-width: 140px;
+}
+
+.filter-group select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding-bottom: 2px; 
+}
+
+.btn-filter-inline {
+    padding: 10px 25px;
+    background-color: var(--accent-color);
+    color: var(--footer-bg);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-filter-inline:hover {
+    background-color: var(--accent-hover);
+    color: var(--white);
+}
+
+.reset-filter-inline {
+    font-size: 0.9rem;
+    text-decoration: underline;
+    color: #666;
+}
+
+/* ---  GRIGLIA CARD  --- */
+.cats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px;
+}
+
+.cat-card {
+    display: block; 
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none; 
+    color: inherit;
     position: relative;
-    background-color: #eee; 
 }
 
-.cat-card img {
+.cat-card:hover {
+    transform: translateY(-6px); /* Sale verso l'alto */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card-image {
+    position: relative;
+    height: 280px; 
+    overflow: hidden;
+}
+
+.card-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Taglia l'immagine per riempire il riquadro senza deformare */
-    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
 }
 
-/* Footer Card (Nome e Sesso) */
-.cat-info {
-    padding: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    font-weight: bold;
-    font-size: 1.1em;
-    text-transform: capitalize;
-}
-
-.cat-info h2 {
-    margin: 0;
-    font-size: 1em; 
-}
-
-.cat-info a {
-    text-decoration: none;
-    color: inherit; 
-}
-
-.cat-info a:hover {
-    text-decoration: underline;
-}
-
-/* Varianti Colore per Sesso  */
-.cat-info.male {
-    background-color: var(--col-accent); 
-    color: var(--col-dark);
-}
-
-.cat-info.female {
-    background-color: var(--col-pink);
-    color: var(--col-dark);
-}
-
-.gender-icon {
-    font-size: 1.2em;
-    line-height: 1;
-}
-
-/* Accessibilità testo nascosto */
-.sr-only {
+.sex-icon {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
+    top: 15px;
+    left: 15px; 
+    width: 38px; 
+    height: 38px;
+    
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    font-size: 1.3rem;
+    color: #000000;   
+    
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.sex-m { 
+    background-color: #4fc6f5; 
+}
+
+.sex-f { 
+    background-color: #ff65ba;  
+}
+
+.card-content {
+    padding: 15px 20px;
+    text-align: left; 
+}
+
+.cat-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--primary-text);
+}
+
+.cat-age {
+    font-size: 0.95rem;
+    color: #888;
+    font-weight: 500;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1200px) {
+    .cats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .cats-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-form-row { flex-direction: column; align-items: stretch; }
+    .filter-group select { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .cats-grid { grid-template-columns: 1fr; }
+}
+
+/* Messaggio No Results */
+.no-results-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    background: #f0fdfa; 
+    border-radius: 20px;
+    color: #555;
 }

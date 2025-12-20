@@ -1,16 +1,14 @@
-<article class="cat-card">
-    <figure>
-        <a href="gatto_dettaglio.php?id=[id]" tabindex="-1">
-            <img src="[foto_path]" alt="[alt_text]" />
-        </a>
-    </figure>
-    
-    <div class="cat-info [classe_sesso]">
-        <span class="gender-icon" aria-hidden="true">[icona_sesso]</span>
-        <span class="sr-only">Sesso: [label_sesso]</span>
+<a href="gatto.php?id=[id]" class="cat-card" title="Vedi dettagli di [nome]">
+    <div class="card-image">
+        <img src="[foto_path]" alt="[alt_text]" loading="lazy" />
         
-        <h2 class="cat-name">
-            <a href="gatto_dettaglio.php?id=[id]">[nome]</a>
-        </h2>
+        <span class="sex-icon [sesso_css]">
+            [sesso_icon]
+        </span>
     </div>
-</article>
+
+    <div class="card-content">
+        <h3 class="cat-name">[nome]</h3>
+        <p class="cat-age">[eta_formattata]</p>
+    </div>
+</a>
