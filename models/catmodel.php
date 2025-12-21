@@ -26,10 +26,35 @@ class CatModel {
             WHERE g.status = 'disponibile'
         ";
         
+        $params = [];
+        $types = "";
+
+        foreach ($filters as $key => $value) { //gestione dinamica dei filtri
+        if ($key === 'eta') {
+            if ($value === 'cucciolo') {
+                $query .= " AND DATEDIFF(CURRENT_DATE, g.data_nascita) < 365";
+            } elseif ($value === 'adulto') {
+                $query .= " AND DATEDIFF(CURRENT_DATE, g.data_nascita) BETWEEN 365 AND 2555";
+            } elseif ($value === 'senior') {
+                $query .= " AND DATEDIFF(CURRENT_DATE, g.data_nascita) > 2555";
+            }
+        } else {
+            // filtri diretti: razza, sesso, pelo, taglia
+            $query .= " AND g.$key = ?";
+            $params[] = $value;
+            $types .= "s";
+        }
+    }
+
         $query .= " GROUP BY g.id ORDER BY g.data_creazione DESC";
 
         $stmt = $this->db->prepare($query);
         
+        // se ci sono parametri (razza, sesso,... ) dobbiamo legarli alla query
+        if (!empty($params)) {
+            $stmt->bind_param($types, ...$params);
+        }
+
         if (!$stmt->execute()) {
             if (defined('Config::DEBUG_MODE') && Config::DEBUG_MODE) {
                 die("Errore query: " . $stmt->error);
