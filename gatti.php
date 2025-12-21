@@ -83,6 +83,7 @@ echo View::render('pages/gatti.html', [
     'footer'             => $footerHTML,
     'cat_list'           => $catListHTML,
     'no_results_message' => $noResultsMessageHTML,
-    'catalogo_js'        => $jsonCatalogo
+    'catalogo_js'        => $jsonCatalogo,
+    'filtri_attivi'      => json_encode($filters)
 ]);
 ?>

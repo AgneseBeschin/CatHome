@@ -54,6 +54,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // ripristino valori dopo il caricamento
+    if (typeof filtriAttivi !== 'undefined' && filtriAttivi) {
+        for (var chiave in filtri) {
+            if (filtriAttivi[chiave]) {
+                filtri[chiave].value = filtriAttivi[chiave];
+            }
+        }
+        // applica il colore grigio alle opzioni non disponibili
+        aggiornaFiltri();
+    }
+
     // aggiungiamo l'evento a tutti i select
     for (var chiave in filtri) {
         if (filtri[chiave]) {
