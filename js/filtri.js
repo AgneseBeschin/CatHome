@@ -22,10 +22,12 @@ document.addEventListener('DOMContentLoaded', function() {
         // capiamo cosa ha selezionato l'utente attualmente
         var selezioni = {};
         for (var chiave in filtri) 
-            selezioni[chiave] = filtri[chiave].value;
+            if (filtri[chiave]) 
+                selezioni[chiave] = filtri[chiave].value;
 
         // per ogni menu a tendina, decidiamo quali opzioni abilitare
         for (var target in filtri) {
+            if (!filtri[target]) continue;
             var selectCorrente = filtri[target];
             var opzioni = selectCorrente.options;
 
@@ -47,9 +49,18 @@ document.addEventListener('DOMContentLoaded', function() {
                     return gatto[target] === valoreOpzione;
                 });
 
-                // applichiamo il risultato visivo
-                opzioni[i].disabled = !esisteMatch;
-                opzioni[i].style.color = esisteMatch ? "" : "#ccc";
+                if (valoreOpzione === selectCorrente.value) {
+                    // se è l'opzione selezionata, deve essere abilitata e visibile
+                    opzioni[i].disabled = false;
+                    opzioni[i].hidden = false; 
+                    opzioni[i].style.display = ""; 
+                } else {
+                    // se non è selezionata, la disabilitiamo se non ha match
+                    opzioni[i].disabled = !esisteMatch;
+                    // e la nascondiamo, per pulizia visiva
+                    opzioni[i].hidden = !esisteMatch; 
+                    opzioni[i].style.color = esisteMatch ? "" : "#ccc";
+                }
             }
         }
     }
