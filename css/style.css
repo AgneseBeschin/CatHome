@@ -9,7 +9,7 @@
     
     --bg-light: #ecf0ef;         /* Sfondo generale pagina */
     --white: #ffffff;
-    --border-color: #e5e7eb;     /* Grigio chiaro per bordi */
+    --border-color: #d9dbdd;     /* Grigio chiaro per bordi */
     
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --max-width: 1200px;         
@@ -494,4 +494,202 @@ footer {
     background: #f0fdfa; 
     border-radius: 20px;
     color: #555;
+}
+
+/* =========================================
+   7. PAGINA DETTAGLIO GATTO 
+   ========================================= */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 50px;
+    margin-bottom: 80px;
+    align-items: start;
+    position: relative;
+}
+
+/* --- COLONNA SINISTRA: MAIN CONTENT --- */
+.detail-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+}
+
+/* Galleria Foto */
+.image-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px; 
+    overflow: hidden;
+    background-color: #eee;
+    border: 1px solid var(--border-color);
+}
+
+.detail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 0 5px;
+}
+.gallery-counter { font-weight: bold; font-size: 0.9rem; color: #666; }
+.gallery-arrows { display: flex; gap: 10px; }
+.nav-arrow {
+    background: black; 
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+}
+.nav-arrow:hover { background: #444; }
+
+/* Titolo e Descrizione */
+.cat-intro-title {
+    font-size: 1.8rem;
+    color: var(--primary-text);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.cat-description {
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Tabella Completa */
+.specs-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--primary-text);
+    font-weight: 700;
+}
+.specs-grid-full {
+    border-top: 1px solid #eee;
+}
+.spec-row {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.spec-row:last-child { 
+    border-bottom: none; 
+}
+
+.spec-key { width: 40%; font-weight: 600; color: #555; }
+.spec-val { width: 60%; color: #333; }
+
+
+/* --- COLONNA DESTRA: SIDEBAR STICKY --- */
+.sticky-column {
+    position: sticky;
+    top: 155px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.cat-name-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #293a52;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.edit-icon { font-size: 1.2rem; color: #999; cursor: pointer; }
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.sum-label { font-weight: 600; color: #666; display: block; }
+.sum-val { color: #000; font-weight: 500; }
+
+.full-width { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+
+.status-icon {
+    width: 20px; 
+    height: 20px; 
+    display: inline-block;
+    border-radius: 4px;
+    position: relative;
+}
+
+.check-yes {
+    background-color: #22c55e; 
+}
+.check-yes::after {
+    content: '✓';
+    color: white;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+}
+
+.check-no {
+    background-color: #ef4444; 
+}
+.check-no::after {
+    content: '✕';
+    color: white;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+}
+
+.detail-actions-sidebar {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-adopt {
+    flex: 1;
+    background-color: var(--accent-color); 
+    color: var(--primary-text);
+    text-align: center;
+    padding: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px; 
+    border: none;
+}
+.btn-adopt:hover { background-color: var(--accent-hover); color: white; }
+
+.btn-info {
+    flex: 1;
+    background-color: #ffcb48; 
+    color: var(--primary-text);
+    text-align: center;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.8rem; 
+    border-radius: 4px;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-info:hover { background-color: #f08e1f; color: white; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .sticky-column { position: static; }
 }
