@@ -6,16 +6,16 @@
         
         <div class="detail-main-content">
             
-            <div class="gallery-wrapper" id="carouselContainer" data-images="[gallery_data]">
+            <div class="gallery-wrapper" id="carouselContainer" data-images="[gallery_data]" aria-roledescription="carousel" aria-label="Galleria foto di [nome]">
                 <div class="image-frame">
                     <img id="mainCatImage" src="[foto_path]" alt="[alt_text]" class="detail-img" />
                 </div>
                 
                 <div class="gallery-controls-bar">
-                    <span class="gallery-counter" id="imgCounter">1 / [total_images]</span>
+                    <span class="gallery-counter" id="imgCounter" aria-live="polite">1 / [total_images]</span>
                     <div class="gallery-arrows">
-                        <button type="button" id="prevBtn" class="nav-arrow" aria-label="Precedente">&lt;</button>
-                        <button type="button" id="nextBtn" class="nav-arrow" aria-label="Successiva">&gt;</button>
+                        <button type="button" id="prevBtn" class="nav-arrow" aria-label="Immagine precedente">&lt;</button>
+                        <button type="button" id="nextBtn" class="nav-arrow" aria-label="Immagine successiva">&gt;</button>
                     </div>
                 </div>
             </div>
@@ -46,7 +46,7 @@
 
         </div>
 
-        <aside class="detail-sidebar sticky-column">
+        <aside class="sticky-column" aria-label="Riepilogo e Azioni">
             
             <div class="sidebar-header">
                 <h1 class="cat-name-title">[nome]</h1>
@@ -68,15 +68,15 @@
                 
                 <div class="summary-item full-width">
                     <span class="sum-label">Sterilizzato:</span> 
-                    <span class="status-icon [sterilizzato_css]" aria-label="[sterilizzato]"></span>
+                    <span class="status-icon [sterilizzato_css]" aria-label="[sterilizzato]" title="[sterilizzato]"></span>
                 </div>
                 <div class="summary-item full-width">
                     <span class="sum-label">Microchip:</span> 
-                    <span class="status-icon [microchip_css]" aria-label="[microchip]"></span>
+                    <span class="status-icon [microchip_css]" aria-label="[microchip]" title="[microchip]"></span>
                 </div>
                 <div class="summary-item full-width">
                     <span class="sum-label">Adottabile:</span> 
-                    <span class="status-icon [adottabile_css]" aria-label="[status_label]"></span>
+                    <span class="status-icon [adottabile_css]" aria-label="[status_label]" title="[status_label]"></span>
                 </div>
             </div>
 

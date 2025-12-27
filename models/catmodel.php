@@ -10,6 +10,44 @@ class CatModel {
     }
 
     /**
+     * Recupera i gatti che sono stati adottati (status = 'adottato')
+     * @param int $limit Numero massimo di gatti da restituire
+     */
+    public function getAdoptedCats(int $limit = 4): array {
+        $query = "
+            SELECT 
+                g.id, g.nome, g.razza, g.sesso, g.data_nascita, 
+                f.path AS foto_path, f.alt_text
+            FROM annuncio_gatto g
+            LEFT JOIN foto f ON g.id = f.id_annuncio
+            WHERE g.status = 'adottato'
+            GROUP BY g.id 
+            ORDER BY g.data_modifica DESC -- Mostriamo i più recenti
+            LIMIT ?
+        ";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bind_param("i", $limit);
+        
+        if (!$stmt->execute()) return [];
+
+        $result = $stmt->get_result();
+        $cats = [];
+
+        while ($row = $result->fetch_assoc()) {
+            $row['eta_formattata'] = $this->calculateAge($row['data_nascita']);
+            if (empty($row['foto_path'])) {
+                $row['foto_path'] = 'img/gatti/default.jpg';
+                $row['alt_text'] = 'Foto non disponibile';
+            }
+            $row['sesso_label'] = ($row['sesso'] === 'M') ? 'Maschio' : 'Femmina';
+            $cats[] = $row;
+        }
+        $stmt->close();
+        return $cats;
+    }
+
+    /**
      * Recupera i gatti disponibili per la lista (pagina "I nostri gatti").
      * Supporta i filtri dinamici (razza, età, sesso, etc).
      */
@@ -198,4 +236,5 @@ class CatModel {
         }
     }
 }
+
 ?>

@@ -2,6 +2,7 @@
    1. VARIABILI GLOBALI
    ========================================= */
 :root {
+    /* --- Colori Base --- */
     --primary-text: #333333;
     --footer-bg: #1f2937;
     --accent-color: #aeefff;
@@ -11,9 +12,22 @@
     --white: #ffffff;
     --border-color: #d9dbdd;     /* Grigio chiaro per bordi */
     
+    /* --- Colori Semantici  --- */
+    --color-male: #4fc6f5;       /* Azzurro Maschio */
+    --color-female: #ff65ba;     /* Rosa Femmina */
+    --color-success: #22c55e;    /* Verde Successo/Sì */
+    --color-danger: #ef4444;     /* Rosso Errore/No */
+    --color-warning: #ffcb48;    /* Giallo Info/Attenzione */
+    --color-warning-hover: #f08e1f;
+    --color-highlight-text: #0ea5e9; /* Testo evidenziato hero */
+    --bg-notification: #f0fdfa;  /* Sfondo messaggi/notifiche */
+
+    /* --- Tipografia e Layout --- */
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --max-width: 1200px;         
     --header-height: 80px;
+    --shadow-soft: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-card: 0 10px 20px rgba(0,0,0,0.05);
 }
 
 /* Reset Base */
@@ -135,15 +149,13 @@ header {
     position: relative;
 }
 
-
-
 .main-nav a:hover { color: var(--accent-color); }
 .main-nav a:hover::after { width: 100%; }
 
 /* Stato Attivo */
 .main-nav a.active {
     color: var(--accent-color); 
-    font-weight: 750;           /* Un po' più grassetto */
+    font-weight: 750;           
 }
 
 /* AZIONI A DESTRA (Dona + Profilo) */
@@ -286,6 +298,12 @@ footer {
     font-size: 0.8rem;
 }
 
+.footer-col address {
+    font-style: normal;
+    font-size: 0.9rem;
+    color: #9ca3af; 
+    margin-top: 0.5rem;
+}
 
 /* =========================================
    6. I NOSTRI GATTI
@@ -401,7 +419,7 @@ footer {
     background-color: var(--white);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+    box-shadow: var(--shadow-card); 
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-decoration: none; 
     color: inherit;
@@ -446,11 +464,11 @@ footer {
 }
 
 .sex-m { 
-    background-color: #4fc6f5; 
+    background-color: var(--color-male); 
 }
 
 .sex-f { 
-    background-color: #ff65ba;  
+    background-color: var(--color-female);  
 }
 
 .card-content {
@@ -491,7 +509,7 @@ footer {
     grid-column: 1 / -1;
     text-align: center;
     padding: 50px;
-    background: #f0fdfa; 
+    background: var(--bg-notification); 
     border-radius: 20px;
     color: #555;
 }
@@ -543,7 +561,7 @@ footer {
 .gallery-arrows { display: flex; gap: 10px; }
 .nav-arrow {
     background: black; 
-    color: white;
+    color: var(--white);
     border: none;
     width: 30px;
     height: 30px;
@@ -633,11 +651,11 @@ footer {
 }
 
 .check-yes {
-    background-color: #22c55e; 
+    background-color: var(--color-success); 
 }
 .check-yes::after {
     content: '✓';
-    color: white;
+    color: var(--white);
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
@@ -645,11 +663,11 @@ footer {
 }
 
 .check-no {
-    background-color: #ef4444; 
+    background-color: var(--color-danger); 
 }
 .check-no::after {
     content: '✕';
-    color: white;
+    color: var(--white);
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
@@ -672,11 +690,11 @@ footer {
     border-radius: 4px; 
     border: none;
 }
-.btn-adopt:hover { background-color: var(--accent-hover); color: white; }
+.btn-adopt:hover { background-color: var(--accent-hover); color: var(--white); }
 
 .btn-info {
     flex: 1;
-    background-color: #ffcb48; 
+    background-color: var(--color-warning); 
     color: var(--primary-text);
     text-align: center;
     padding: 12px;
@@ -686,10 +704,160 @@ footer {
     border: none;
     display: flex; align-items: center; justify-content: center;
 }
-.btn-info:hover { background-color: #f08e1f; color: white; }
+.btn-info:hover { background-color: var(--color-warning-hover); color: var(--white); }
 
 /* Responsive */
 @media (max-width: 900px) {
     .detail-layout { grid-template-columns: 1fr; }
     .sticky-column { position: static; }
+}
+
+/* =========================================
+   8. HOMEPAGE (index.php)
+   ========================================= */
+
+/* --- HERO SECTION --- */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+    padding-top: 20px; 
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.hero-logo-icon {
+    width: 30px;
+    height: auto;
+}
+
+.hero-brand-name {
+    font-size: 1.3rem; 
+    font-weight: 800;  
+    color: var(--primary-text);
+    letter-spacing: 0.5px; 
+}
+
+/* Titolo Principale */
+.hero-title {
+    font-size: 3.2rem; 
+    line-height: 1.1;
+    color: var(--primary-text);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.text-accent {
+    color: var(--color-highlight-text); 
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #4b5563;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+/* Bottone Hero */
+.btn-hero {
+    background-color: var(--accent-color); 
+    color: var(--primary-text);
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-hero:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.btn-icon-img {
+    height: 20px;
+    width: auto;
+    display: block;
+}
+
+.hero-image-container {
+    width: 100%;
+    height: 550px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- SEZIONE ADOTTATI --- */
+.adopted-section {
+    margin-bottom: 80px;
+}
+
+.section-header-center {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: var(--primary-text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-content {
+        align-items: center;
+    }
+
+    .hero-brand-header {
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-image-container {
+        height: 350px;
+        order: -1; 
+    }
 }
