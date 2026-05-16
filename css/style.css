@@ -11,6 +11,7 @@
     --bg-light: #ecf0ef;         /* Sfondo generale pagina */
     --white: #ffffff;
     --border-color: #d9dbdd;     /* Grigio chiaro per bordi */
+
     
     /* --- Colori Semantici  --- */
     --color-male: #4fc6f5;       /* Azzurro Maschio */
@@ -59,15 +60,20 @@ ul { list-style: none; }
    2. ACCESSIBILITÀ
    ========================================= */
    
-/* Focus visibile */
-a:focus, button:focus, input:focus {
-    outline: 4px solid var(--accent-color);
+/* Focus visibile (generale per tutta la pagina) */
+a:focus, button:focus, input:focus, textarea:focus, select:focus, [role="button"]:focus {
+    outline: 3px solid var(--footer-bg);
     outline-offset: 2px;
+}
+
+/* Focus specifico per l'header scuro e footer */
+header a:focus, header button:focus, footer a:focus, footer button:focus, .skip-link:focus {
+    outline: 3px solid var(--accent-color);
 }
 
 /* Skip Link (Salta al contenuto principale) */
 .skip-link {
-    position: absolute;
+    position: fixed;
     top: -50px;
     left: 0;
     background: var(--accent-color);
@@ -106,7 +112,7 @@ header {
 }
 
 /* --- LOGICA PER RICOLORARE ICONE PNG NERE --- */
-.icon-colored {
+.icon-dynamic {
     background-color: var(--accent-color); /* Il colore finale dell'icona */
     
     object-position: -9999px -9999px;
@@ -230,9 +236,27 @@ header {
 }
 
 .dropdown-menu a:last-child { border-bottom: none; }
-.dropdown-menu a:hover {
-    background-color: var(--bg-light);
+.dropdown-menu a:hover,
+.dropdown-menu a:focus {
+    background-color: var(--bg-light); 
 }
+
+.dropdown-menu a:focus {
+    outline: 3px solid var(--footer-bg); 
+    outline-offset: -3px; 
+}
+
+.btn-profile {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
 
 /* =========================================
    4. BREADCRUMBS 
@@ -334,7 +358,7 @@ footer {
 }
 
 /* --- BARRA FILTRI --- */
-.filters-top-bar {
+.filters-toolbar {
     background-color: var(--white);
     padding: 20px;
     border-radius: 20px; 
@@ -343,7 +367,7 @@ footer {
     border: 1px solid var(--border-color);
 }
 
-.filter-form-row {
+.filter-container {
     display: flex;
     justify-content: center;
     align-items: flex-end; 
@@ -375,7 +399,6 @@ footer {
 
 .filter-group select:focus {
     border-color: var(--accent-color);
-    outline: none;
 }
 
 .filter-actions {
@@ -385,7 +408,7 @@ footer {
     padding-bottom: 2px; 
 }
 
-.btn-filter-inline {
+.btn-filter-action {
     padding: 10px 25px;
     background-color: var(--accent-color);
     color: var(--footer-bg);
@@ -396,19 +419,19 @@ footer {
     transition: background 0.2s;
 }
 
-.btn-filter-inline:hover {
+.btn-filter-action:hover {
     background-color: var(--accent-hover);
     color: var(--white);
 }
 
-.reset-filter-inline {
+.reset-filter-action {
     font-size: 0.9rem;
     text-decoration: underline;
     color: #666;
 }
 
 /* ---  GRIGLIA CARD  --- */
-.cats-grid {
+.cats-collection {
     display: grid;
     grid-template-columns: repeat(4, 1fr); 
     gap: 25px;
@@ -491,17 +514,17 @@ footer {
 
 /* --- RESPONSIVE --- */
 @media (max-width: 1200px) {
-    .cats-grid { grid-template-columns: repeat(3, 1fr); }
+    .cats-collection { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 900px) {
-    .cats-grid { grid-template-columns: repeat(2, 1fr); }
-    .filter-form-row { flex-direction: column; align-items: stretch; }
+    .cats-collection { grid-template-columns: repeat(2, 1fr); }
+    .filter-container { flex-direction: column; align-items: stretch; }
     .filter-group select { width: 100%; }
 }
 
 @media (max-width: 600px) {
-    .cats-grid { grid-template-columns: 1fr; }
+    .cats-collection { grid-template-columns: 1fr; }
 }
 
 /* Messaggio No Results */
@@ -591,16 +614,16 @@ footer {
     color: var(--primary-text);
     font-weight: 700;
 }
-.specs-grid-full {
+.specs-list {
     border-top: 1px solid #eee;
 }
-.spec-row {
+.spec-item {
     display: flex;
     padding: 12px 0;
     border-bottom: 1px solid #d1d5db;
 }
 
-.spec-row:last-child { 
+.spec-item:last-child { 
     border-bottom: none; 
 }
 
@@ -609,7 +632,7 @@ footer {
 
 
 /* --- COLONNA DESTRA: SIDEBAR STICKY --- */
-.sticky-column {
+.detail-sidebar {
     position: sticky;
     top: 155px;
     background-color: var(--white);
@@ -629,7 +652,7 @@ footer {
 }
 .edit-icon { font-size: 1.2rem; color: #999; cursor: pointer; }
 
-.summary-grid {
+.summary-data {
     display: grid;
     grid-template-columns: 1fr 1fr; 
     gap: 15px;
@@ -640,7 +663,7 @@ footer {
 .sum-label { font-weight: 600; color: #666; display: block; }
 .sum-val { color: #000; font-weight: 500; }
 
-.full-width { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.status-row { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
 
 .status-icon {
     width: 20px; 
@@ -659,7 +682,7 @@ footer {
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .check-no {
@@ -671,7 +694,7 @@ footer {
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .detail-actions-sidebar {
@@ -709,7 +732,7 @@ footer {
 /* Responsive */
 @media (max-width: 900px) {
     .detail-layout { grid-template-columns: 1fr; }
-    .sticky-column { position: static; }
+    .detail-sidebar { position: static; }
 }
 
 /* =========================================
@@ -819,7 +842,7 @@ footer {
     margin-bottom: 80px;
 }
 
-.section-header-center {
+.adopted-header {
     text-align: center;
     margin-bottom: 50px;
 }

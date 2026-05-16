@@ -10,8 +10,8 @@
         </p>
     </div>
 
-    <aside class="filters-top-bar" aria-label="Filtri di ricerca">
-        <form action="gatti.php" method="GET" class="filter-form-row">
+    <aside class="filters-toolbar" aria-label="Filtri di ricerca">
+        <form action="gatti.php" method="GET" class="filter-container">
             
             <div class="filter-group">
                 <label for="razza">Razza</label>
@@ -64,15 +64,15 @@
             </div>
 
             <div class="filter-actions">
-                <button type="submit" class="btn-filter-inline">Cerca</button>
-                <a href="gatti.php" class="reset-filter-inline">Resetta</a>
+                <button type="submit" class="btn-filter-action">Cerca</button>
+                <a href="gatti.php" class="reset-filter-action">Resetta</a>
             </div>
         </form>
     </aside>
 
-    <section class="cats-grid-section" aria-label="Lista gatti disponibili">
+    <section class="cats-collection-section" aria-label="Lista gatti disponibili">
         [no_results_message]
-        <div class="cats-grid">
+        <div class="cats-collection">
             [cat_list]
         </div>
     </section>

@@ -15,7 +15,7 @@
 <header>
     <div class="header-container">
         <a href="index.php" aria-label="Torna alla Home">
-            <img src="img/layout/logo.png" alt="CatHome Logo" class="logo-img icon-colored" />
+            <img src="img/layout/logo.png" alt="CatHome Logo" class="logo-img icon-dynamic" />
         </a>
 
         <nav class="main-nav" aria-label="Menu Principale">
@@ -36,12 +36,9 @@
             <a href="dona.php" class="btn-donate">Dona ora</a>
 
             <div class="user-area">
-                <img src="img/layout/profile.png" 
-                     alt="Menu Utente" 
-                     class="profile-pic icon-colored" 
-                     id="profileDropdownBtn" 
-                     role="button" 
-                     tabindex="0" />
+                <button type="button" id="profileDropdownBtn" class="btn-profile" aria-expanded="false" aria-controls="profileDropdown" aria-label="Apri menu utente">
+                    <img src="img/layout/profile.png" alt="" class="profile-pic icon-dynamic" />
+                </button>
                 
                 <div class="dropdown-menu" id="profileDropdown" aria-label="Sottomenu Utente">
                     <a href="profilo.php">Il mio Profilo</a>

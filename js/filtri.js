@@ -1,7 +1,7 @@
 // gestione filtri di ricerca (pagina "I nostri gatti")
 
 document.addEventListener('DOMContentLoaded', function() {
-    var formFiltri = document.querySelector('.filter-form-row');
+    var formFiltri = document.querySelector('.filter-container');
 
     // ogni volta che l'utente cambia un filtro, si controlla quali gatti nel catalogo "sopravvivono" 
     // e si disabilitano le opzioni impossibili nel menu dei filtri
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
         eta: document.getElementById('eta')
     };
 
-    var linkReset = document.querySelector('.reset-filter-inline');
+    var linkReset = document.querySelector('.reset-filter-action');
 
     if (!formFiltri || typeof catalogoGatti === 'undefined') return;
 
@@ -59,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     opzioni[i].disabled = !esisteMatch;
                     // e la nascondiamo, per pulizia visiva
                     opzioni[i].hidden = !esisteMatch; 
-                    opzioni[i].style.color = esisteMatch ? "" : "#ccc";
                 }
             }
         }
@@ -93,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 var ops = filtri[chiave].options;
                 for (var i=0; i<ops.length; i++) {
                     ops[i].disabled = false;
-                    ops[i].style.color = "";
                 }
             }
             window.location.href = 'gatti.php';
