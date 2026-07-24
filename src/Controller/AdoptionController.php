@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Controller;
+
+use App\Core\View;
+use App\Entity\AdoptionRequest;
+use App\Enum\AdoptionStatus;
+use App\Enum\HeaderItem;
+use App\Repository\AdoptionRequestRepository;
+use App\Repository\CatListingRepository;
+use App\Security\Authenticator;
+
+class AdoptionController
+{
+    public function __invoke(): void
+    {
+        if (!Authenticator::check()) {
+            header('Location: /login');
+            exit;
+        }
+
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if (!$id) {
+            header('Location: /gatti');
+            exit;
+        }
+
+        $catListingRepository = new CatListingRepository();
+        $adoptionRequestRepository = new AdoptionRequestRepository();
+
+        $cat = $catListingRepository->getCatById($id);
+        if (!$cat) {
+            header('Location: /gatti');
+            exit;
+        }
+
+        $userId = Authenticator::id();
+        $existing = $adoptionRequestRepository->findByUserAndCat($userId, $id);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $action = $_POST['action'] ?? 'save';
+
+            if ($action === 'delete' && $existing) {
+                $adoptionRequestRepository->delete($existing->getId(), $userId);
+                header('Location: /dettaglio-gatto?id=' . $id);
+                exit;
+            }
+
+            $request = $existing ?? new AdoptionRequest();
+            $request->setUserId($userId);
+            $request->setListingId($id);
+            if (!$existing) {
+                $request->setStatus(AdoptionStatus::Pending);
+            }
+            $request->setDisabilitiesPathologies($this->textOrNull($_POST['disabilita_patologie'] ?? ''));
+            $request->setAllergy($this->radioOrNull($_POST['allergia'] ?? null));
+            $request->setDesire($this->textOrNull($_POST['desiderio'] ?? ''));
+            $request->setPastPets($this->textOrNull($_POST['animali_passati'] ?? ''));
+            $request->setVeterinarian($this->radioOrNull($_POST['veterinario'] ?? null));
+            $request->setMessage($this->textOrNull($_POST['messaggio'] ?? ''));
+
+            if ($existing) {
+                $adoptionRequestRepository->update($request);
+            } else {
+                $adoptionRequestRepository->insert($request);
+            }
+
+            header('Location: /adotta?id=' . $id);
+            exit;
+        }
+
+        echo View::render('adoption/request_form.php', [
+            'cat'              => $cat,
+            'request'          => $existing,
+            'headerActiveItem' => HeaderItem::OurCats,
+        ]);
+    }
+
+    private function textOrNull(string $value): ?string
+    {
+        $value = trim($value);
+        return $value === '' ? null : $value;
+    }
+
+    private function radioOrNull(?string $value): ?bool
+    {
+        if ($value === 'si') return true;
+        if ($value === 'no') return false;
+        return null;
+    }
+}
