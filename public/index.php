@@ -1,0 +1,95 @@
+<?php
+
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+
+use App\Controller\HomepageController;
+use App\Controller\AboutController;
+use App\Controller\AdoptionController;
+use App\Controller\CatListing;
+use App\Controller\Security;
+use App\Controller\Admin;
+use App\Controller\ContactController;
+
+spl_autoload_register(function ($class) {
+    $prefix = 'App\\';
+    $base_dir = __DIR__ . '/../src/';
+    $len = strlen($prefix);
+    $relative_class = substr($class, $len);
+    $file = $base_dir . str_replace('\\', '/', $relative_class) . '.php';
+    if (file_exists($file)) {
+        require $file;
+    }
+});
+
+$requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+switch ($requestUri) {
+
+    case '/':
+    case '/index.php':
+        $controller = new HomepageController();
+        break;
+
+    case '/gatti':
+        $controller = new CatListing\ListController();
+        break;
+
+    case '/chi-siamo':
+        $controller = new AboutController();
+        break;
+
+    case '/dettaglio-gatto':
+        $controller = new CatListing\IndexController();
+        break;
+
+    case '/adotta':
+        $controller = new AdoptionController();
+        break;
+
+    case '/contatti':
+        $controller = new ContactController();
+        break;
+
+    case '/login':
+        $controller = new Security\LoginController();
+        break;
+
+    case '/logout':
+        $controller = new Security\LogoutController();
+        break;
+
+    case '/registrazione':
+        $controller = new Security\RegisterController();
+        break;
+
+    case '/profilo':
+        $controller = new Security\ProfileController();
+        break;
+
+    case '/admin':
+        $controller = new Admin\DashboardController();
+        break;
+
+    case '/admin/contatti':
+        $controller = new Admin\ContactRequestsController();
+        break;
+
+    case '/admin/gatti':
+        $controller = new Admin\CatsController();
+        break;
+
+    case '/admin/richieste':
+        $controller = new Admin\AdoptionRequestsController();
+        break;
+
+    case '/admin/richiesta':
+        $controller = new Admin\AdoptionRequestDetailController();
+        break;
+
+    default:
+        http_response_code(404);
+        include 'pages/404.php';
+        break;
+}
+
+$controller();
