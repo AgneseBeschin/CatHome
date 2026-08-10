@@ -40,12 +40,18 @@ class ListController
             'eta'    => $presenter->getAgeCategory($c->getBirthDate()),
         ], $fullCatalog);
 
+        $breadcrumbs = [
+            ['href' => '/', 'label' => 'Home'],
+            ['href' => '', 'label' => 'I nostri gatti'],
+        ];
+
         echo View::render('cat/list.php', [
             'cats'              => $cats,
             'photos'            => $photos,
             'catalogoGattiJson' => json_encode($catalogoGatti, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
             'activeFiltersJson' => json_encode($activeFilters, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
             'headerActiveItem'  => HeaderItem::OurCats,
+            'breadcrumbs'       => $breadcrumbs,
         ]);
     }
 

@@ -103,6 +103,7 @@ require __DIR__ . '/../partials/_header.php';
                             name="messaggio"
                             rows="5"
                             placeholder="Raccontaci come possiamo aiutarti..."
+                            maxlength="2000"
                             required
                         ><?= htmlspecialchars($old['messaggio'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                     </div>

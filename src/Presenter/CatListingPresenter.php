@@ -61,7 +61,7 @@ class CatListingPresenter
     }
 
     public static function getGenderClass(Gender $gender): string {
-        return $gender == Gender::Male ? 'sex-m' : 'sex-f';
+        return $gender == Gender::Male ? 'gender-male' : 'gender-female';
     }
 
     public function getAgeCategory(DateTime|DateTimeImmutable $birthDate): string

@@ -9,4 +9,5 @@ enum HeaderItem: string
     case About = 'about';
     case Contact = 'contact';
     case Admin = 'admin';
+    case Donate = 'dona';
 }

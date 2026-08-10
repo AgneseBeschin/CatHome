@@ -20,9 +20,9 @@ require __DIR__ . '/../partials/_header.php';
         $rows = [];
         foreach ($summaries as $summary) {
             $statusClass = match ($summary->request->getStatus()) {
-                AdoptionStatus::Pending  => 'badge-yellow',
-                AdoptionStatus::Accepted => 'badge-green',
-                AdoptionStatus::Rejected => 'badge-red',
+                AdoptionStatus::Pending  => 'badge-pending',
+                AdoptionStatus::Accepted => 'badge-positive',
+                AdoptionStatus::Rejected => 'badge-rejected',
             };
 
             $rows[] = [

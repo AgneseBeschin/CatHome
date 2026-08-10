@@ -127,4 +127,17 @@ class CatListingRepository
         $stmt->close();
         return $row ? CatListingPresenter::getCatFromRow($row) : null;
     }
+
+    public function getCatByName(string $name): ?CatListing
+    {
+        $query = "SELECT * FROM annuncio_gatto WHERE nome = ? LIMIT 1";
+        $stmt = $this->db->prepare($query);
+        $stmt->bind_param("s", $name);
+
+        if (!$stmt->execute()) return null;
+
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $row ? CatListingPresenter::getCatFromRow($row) : null;
+    }
 }

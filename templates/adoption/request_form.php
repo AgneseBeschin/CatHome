@@ -36,32 +36,32 @@ require __DIR__ . '/../partials/_header.php';
                         In famiglia ci sono bambini, anziani, persone con disabilità psico-fisiche o con
                         particolari patologie?<br/>Di che età?
                     </label>
-                    <textarea id="disabilita_patologie" name="disabilita_patologie" rows="4"><?= htmlspecialchars($request?->getDisabilitiesPathologies() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <textarea id="disabilita_patologie" name="disabilita_patologie" rows="4" maxlength="500" required><?= htmlspecialchars($request?->getDisabilitiesPathologies() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
 
                 <div class="adoption-field">
                     <label>Ci sono o ci sono state in famiglia allergie al pelo di animali?</label>
                     <div class="radio-group">
-                        <label><input type="radio" name="allergia" value="no" <?= $request?->hasAllergy() === false ? 'checked' : '' ?>/> No</label>
-                        <label><input type="radio" name="allergia" value="si" <?= $request?->hasAllergy() === true ? 'checked' : '' ?>/> Sì</label>
+                        <label><input type="radio" name="allergia" value="no" <?= $request?->hasAllergy() === false ? 'checked' : '' ?> required /> No</label>
+                        <label><input type="radio" name="allergia" value="si" <?= $request?->hasAllergy() === true ? 'checked' : '' ?> required /> Sì</label>
                     </div>
                 </div>
 
                 <div class="adoption-field">
                     <label for="desiderio">Da dove nasce il vostro desiderio di adottare un gatto?</label>
-                    <textarea id="desiderio" name="desiderio" rows="4"><?= htmlspecialchars($request?->getDesire() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <textarea id="desiderio" name="desiderio" rows="4" maxlength="500" required><?= htmlspecialchars($request?->getDesire() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
 
                 <div class="adoption-field">
                     <label for="animali_passati">Avete già avuto animali?<br/>Se sì, quali e quanti?</label>
-                    <textarea id="animali_passati" name="animali_passati" rows="4"><?= htmlspecialchars($request?->getPastPets() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <textarea id="animali_passati" name="animali_passati" rows="4" maxlength="500" required><?= htmlspecialchars($request?->getPastPets() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
 
                 <div class="adoption-field">
                     <label>Avete un veterinario di fiducia?</label>
                     <div class="radio-group">
-                        <label><input type="radio" name="veterinario" value="no" <?= $request?->getVeterinarian() === false ? 'checked' : '' ?>/> No</label>
-                        <label><input type="radio" name="veterinario" value="si" <?= $request?->getVeterinarian() === true ? 'checked' : '' ?>/> Sì</label>
+                        <label><input type="radio" name="veterinario" value="no" <?= $request?->getVeterinarian() === false ? 'checked' : '' ?> required /> No</label>
+                        <label><input type="radio" name="veterinario" value="si" <?= $request?->getVeterinarian() === true ? 'checked' : '' ?> required /> Sì</label>
                     </div>
                 </div>
 
@@ -69,7 +69,7 @@ require __DIR__ . '/../partials/_header.php';
                     <label for="messaggio">
                         Avete domande o volete condividere altre informazioni che non sono state richieste nel modulo?
                     </label>
-                    <textarea id="messaggio" name="messaggio" rows="4"><?= htmlspecialchars($request?->getMessage() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <textarea id="messaggio" name="messaggio" rows="4" maxlength="500"><?= htmlspecialchars($request?->getMessage() ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
 
                 <div class="adoption-actions">

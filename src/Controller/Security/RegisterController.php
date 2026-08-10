@@ -22,10 +22,17 @@ class RegisterController
             return;
         }
 
+        $this->storeBackUrl();
+        $errors = $_SESSION['register_errors'] ?? [];
+        $old    = $_SESSION['register_old'] ?? [];
+        unset($_SESSION['register_errors'], $_SESSION['register_old']);
+        $backUrl = $_SESSION['auth_back_url'] ?? '/';
+        
         echo View::render('security/register.php', [
             'headerActiveItem' => HeaderItem::Home,
-            'errors'           => [],
-            'old'              => [],
+            'errors'           => $errors,
+            'old'              => $old,
+            'backUrl'          => $backUrl,
         ]);
     }
 
@@ -64,12 +71,10 @@ class RegisterController
         }
 
         if (!empty($errors)) {
-            echo View::render('security/register.php', [
-                'headerActiveItem' => HeaderItem::Home,
-                'errors'           => $errors,
-                'old'              => $old,
-            ]);
-            return;
+            $_SESSION['register_errors'] = $errors;
+            $_SESSION['register_old']    = $old;
+            header('Location: /registrazione');
+            exit;
         }
 
         $user = (new User())
@@ -84,5 +89,27 @@ class RegisterController
 
         header('Location: /login?registered=1');
         exit;
+    }
+
+    private function storeBackUrl(): void
+    {
+        if (!empty($_SESSION['register_errors'])) {
+            return;
+        }
+
+        $referer = $_SERVER['HTTP_REFERER'] ?? '';
+        $host    = $_SERVER['HTTP_HOST'] ?? '';
+
+        if ($referer !== '' && str_contains($referer, $host)) {
+            $path = parse_url($referer, PHP_URL_PATH);
+            if ($path !== '/login' && $path !== '/registrazione') {
+                $_SESSION['auth_back_url'] = $referer;
+                return;
+            }
+        }
+
+        if (!isset($_SESSION['auth_back_url'])) {
+            $_SESSION['auth_back_url'] = '/';
+        }
     }
 }

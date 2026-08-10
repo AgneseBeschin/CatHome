@@ -11,19 +11,19 @@ require __DIR__ . '/../partials/_header.php';
     <div class="admin-content">
 
         <div class="admin-page-header">
-            <h1>Bentornato, Admin 👋</h1>
+            <h1>Bentornato, <span lang="en">Admin</span> 👋</h1>
             <p class="admin-page-subtitle">Pronti a trovare casa a qualche micio? Ecco cosa c'è da fare oggi.</p>
         </div>
 
         <div class="dashboard-cards">
-            <div class="stat-card stat-card--orange">
+            <div class="stat-card stat-card--cats">
                 <span class="stat-card-icon"><?= IconProvider::get('cat') ?></span>
                 <p class="stat-card-label">Gatti in cerca di casa</p>
                 <p class="stat-card-value"><?= $availableCatsCount ?></p>
                 <a href="/admin/gatti" class="stat-card-cta">Vedi lista &rarr;</a>
             </div>
 
-            <div class="stat-card stat-card--blue">
+            <div class="stat-card stat-card--requests">
                 <span class="stat-card-icon"><?= IconProvider::get('mail') ?></span>
                 <p class="stat-card-label">Richieste di contatto</p>
                 <p class="stat-card-value"><?= $leadsCount ?></p>
@@ -31,7 +31,7 @@ require __DIR__ . '/../partials/_header.php';
             </div>
         </div>
 
-        <div class="stat-card stat-card--white">
+        <div class="stat-card stat-card--users">
             <span class="stat-card-icon"><?= IconProvider::get('users') ?></span>
             <div>
                 <p class="stat-card-label">Utenti registrati</p>

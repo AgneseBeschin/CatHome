@@ -36,6 +36,17 @@ class UserRepository
         return $row ? $this->mapRowToUser($row) : null;
     }
 
+    public function findByEmailOrUsername(string $identifier): ?User
+    {
+        $stmt = $this->db->prepare("SELECT * FROM utente WHERE email = ? OR username = ? LIMIT 1");
+        $stmt->bind_param("ss", $identifier, $identifier);
+        if (!$stmt->execute()) return null;
+
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $row ? $this->mapRowToUser($row) : null;
+    }
+
     public function findRoleById(int $id): ?string
     {
         $stmt = $this->db->prepare("SELECT ruolo FROM utente WHERE id = ? LIMIT 1");

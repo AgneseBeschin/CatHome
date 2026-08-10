@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const imgElement = document.getElementById('mainCatImage');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
+    const counterElement = document.getElementById('imgCounter');
 
     if (!container || !imgElement || !prevBtn || !nextBtn) return;
 
@@ -32,6 +33,10 @@ document.addEventListener('DOMContentLoaded', function() {
             imgElement.src = images[currentIndex].path;
             imgElement.alt = images[currentIndex].alt_text;
             imgElement.style.opacity = '1';
+
+            if (counterElement)
+                counterElement.textContent = (currentIndex + 1) + ' / ' + images.length;
+
         }, 150);
     }
 

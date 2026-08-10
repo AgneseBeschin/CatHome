@@ -37,6 +37,9 @@ use App\Security\Authenticator;
                 <li>
                     <a href="/chi-siamo" class="<?= $headerActiveItem == HeaderItem::About ? 'active' : '' ?>">Il Gattile</a>
                 </li>
+                <li>
+                    <a href="/dona" class="<?= (isset($headerActiveItem) && defined('App\Enum\HeaderItem::Donate') && $headerActiveItem == HeaderItem::Donate) ? 'active' : '' ?>">Dona ora</a>
+                </li>
             </ul>
         </nav>
 
@@ -57,9 +60,7 @@ use App\Security\Authenticator;
                 </div>
             </div>
             <?php else: ?>
-            <a href="/login" class="btn-profile" aria-label="Accedi">
-                <span class="icon"><?= IconProvider::get('user') ?></span>
-            </a>
+                <a href="/login" class="btn-login">Accedi</a>
             <?php endif; ?>
         </div>
     </div>

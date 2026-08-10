@@ -27,7 +27,7 @@ require __DIR__ . '/../partials/_header.php';
                 </p>
             </div>
 
-            <a href="/logout" class="btn-filter-action login-submit">Logout</a>
+            <a href="/logout" class="btn-filter-action login-submit" lang="en">Logout</a>
 
         </div>
     </div>

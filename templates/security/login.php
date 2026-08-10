@@ -12,7 +12,7 @@
 
 <main id="main-content" class="page-container auth-page">
 
-    <a href="javascript:history.back()" class="auth-back-link">&larr; Torna indietro</a>
+    <a href="<?= htmlspecialchars($backUrl ?? '/', ENT_QUOTES, 'UTF-8') ?>" class="auth-back-link">&larr; Torna indietro</a>
 
     <h1 class="auth-title">CatHome</h1>
     <p class="auth-subtitle">Siamo felici di rivederti</p>
@@ -20,13 +20,13 @@
     <div class="auth-wrapper">
         <div class="login-card auth-card">
 
-            <?php if ($success !== null): ?>
+            <?php if (isset($success) && $success !== null): ?>
                 <div class="login-success" role="status">
                     <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
 
-            <?php if ($error !== null): ?>
+            <?php if (isset($error) && $error !== null): ?>
                 <div class="login-error" role="alert">
                     <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
                 </div>
@@ -35,9 +35,9 @@
             <form method="POST" action="/login" novalidate>
 
                 <div class="login-field">
-                    <label for="email">Email</label>
+                    <label for="email">Username o Email</label>
                     <input
-                        type="email"
+                        type="text"
                         id="email"
                         name="email"
                         autocomplete="email"

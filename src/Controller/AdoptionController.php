@@ -6,6 +6,7 @@ use App\Core\View;
 use App\Entity\AdoptionRequest;
 use App\Enum\AdoptionStatus;
 use App\Enum\HeaderItem;
+use App\Enum\CatListing\ListingStatus;
 use App\Repository\AdoptionRequestRepository;
 use App\Repository\CatListingRepository;
 use App\Security\Authenticator;
@@ -34,6 +35,12 @@ class AdoptionController
             exit;
         }
 
+        // blocco che impedisce l'accesso al modulo se il gatto è stato adottato o non è disponibile
+        if ($cat->getStatus() !== ListingStatus::Available) {
+            header('Location: /dettaglio-gatto?id=' . $id);
+            exit;
+        }
+
         $userId = Authenticator::id();
         $existing = $adoptionRequestRepository->findByUserAndCat($userId, $id);
 
@@ -44,6 +51,28 @@ class AdoptionController
                 $adoptionRequestRepository->delete($existing->getId(), $userId);
                 header('Location: /dettaglio-gatto?id=' . $id);
                 exit;
+            }
+
+            $disabilita = $this->textOrNull($_POST['disabilita_patologie'] ?? '');
+            $allergia   = $this->radioOrNull($_POST['allergia'] ?? null);
+            $desiderio  = $this->textOrNull($_POST['desiderio'] ?? '');
+            $animali    = $this->textOrNull($_POST['animali_passati'] ?? '');
+            $vet        = $this->radioOrNull($_POST['veterinario'] ?? null);
+            $messaggio  = $this->textOrNull($_POST['messaggio'] ?? '');
+
+            $errors = [];
+            if ($disabilita === null || $allergia === null || $desiderio === null || $animali === null || $vet === null) {
+                $errors[] = 'Tutti i campi sono obbligatori, ad eccezione delle domande o informazioni aggiuntive.';
+            }
+
+            if (!empty($errors)) {
+                echo View::render('adoption/request_form.php', [
+                    'cat'              => $cat,
+                    'request'          => $existing,
+                    'errors'           => $errors,
+                    'headerActiveItem' => HeaderItem::OurCats,
+                ]);
+                return;
             }
 
             $request = $existing ?? new AdoptionRequest();

@@ -1,6 +1,16 @@
 <?php
 
+// gestione dei file statici (CSS, JS, immagini) per il server integrato di PHP
+if (php_sapi_name() === 'cli-server') {
+    $url = parse_url($_SERVER['REQUEST_URI']);
+    $file = __DIR__ . $url['path'];
+    if (is_file($file)) {
+        return false;
+    }
+}
+
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_save_path(sys_get_temp_dir());
 session_start();
 
 use App\Controller\HomepageController;
@@ -10,6 +20,8 @@ use App\Controller\CatListing;
 use App\Controller\Security;
 use App\Controller\Admin;
 use App\Controller\ContactController;
+use App\Controller\LocationController;
+use App\Controller\DonateController;
 
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
@@ -38,6 +50,10 @@ switch ($requestUri) {
         $controller = new AboutController();
         break;
 
+    case '/dove-trovarci':
+        $controller = new LocationController();
+        break;
+
     case '/dettaglio-gatto':
         $controller = new CatListing\IndexController();
         break;
@@ -48,6 +64,10 @@ switch ($requestUri) {
 
     case '/contatti':
         $controller = new ContactController();
+        break;
+    
+    case '/dona':
+        $controller = new DonateController();
         break;
 
     case '/login':
@@ -89,7 +109,7 @@ switch ($requestUri) {
     default:
         http_response_code(404);
         include 'pages/404.php';
-        break;
+        exit;
 }
 
 $controller();

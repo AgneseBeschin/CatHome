@@ -124,27 +124,31 @@ $hasMicrochip = $cat->isHasMicrochip();
 
                 <div class="summary-item status-row">
                     <span class="sum-label">Sterilizzato:</span>
-                    <span class="status-icon <?= $isNeutered ? 'check-yes' : 'check-no' ?>"
+                    <span class="status-icon <?= $isNeutered ? 'indicator-positive' : 'indicator-negative' ?>"
                           aria-label="<?= $isNeutered ? 'Sì' : 'No' ?>"
                           title="<?= $isNeutered ? 'Sì' : 'No' ?>"></span>
                 </div>
                 <div class="summary-item status-row">
                     <span class="sum-label">Microchip:</span>
-                    <span class="status-icon <?= $hasMicrochip ? 'check-yes' : 'check-no' ?>"
+                    <span class="status-icon <?= $hasMicrochip ? 'indicator-positive' : 'indicator-negative' ?>"
                           aria-label="<?= $hasMicrochip ? 'Sì' : 'No' ?>"
                           title="<?= $hasMicrochip ? 'Sì' : 'No' ?>"></span>
                 </div>
                 <div class="summary-item status-row">
                     <span class="sum-label">Adottabile:</span>
-                    <span class="status-icon <?= $isAvailable ? 'check-yes' : 'check-no' ?>"
+                    <span class="status-icon <?= $isAvailable ? 'indicator-positive' : 'indicator-negative' ?>"
                           aria-label="<?= $isAvailable ? 'Sì' : 'No' ?>"
                           title="<?= $isAvailable ? 'Sì' : 'No' ?>"></span>
                 </div>
             </div>
 
             <div class="detail-actions-sidebar">
+                <?php if ($isAvailable): ?>
                 <a href="/adotta?id=<?= $cat->getId() ?>" class="btn-adopt">Adotta ora</a>
                 <a href="/contatti?subject=Info+<?= urlencode($cat->getName()) ?>" class="btn-info">Richiedi più informazioni</a>
+                <?php else: ?>
+                    <p>Questo micio ha già trovato una casa!</p>
+                <?php endif; ?>
             </div>
 
         </aside>

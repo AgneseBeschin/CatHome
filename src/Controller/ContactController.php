@@ -6,6 +6,8 @@ use App\Core\View;
 use App\Entity\Lead;
 use App\Entity\User;
 use App\Enum\HeaderItem;
+use App\Enum\CatListing\ListingStatus;
+use App\Repository\CatListingRepository;
 use App\Repository\LeadRepository;
 use App\Repository\UserRepository;
 use App\Security\Authenticator;
@@ -64,8 +66,25 @@ class ContactController
         }
 
         if (!empty($_GET['subject'])) {
-            $old['messaggio'] = trim($_GET['subject']);
+            $subject = trim($_GET['subject']);
+            
+            if (str_starts_with($subject, 'Info ')) {
+                $catName = trim(substr($subject, 5));
+
+                $catRepo = new CatListingRepository();
+                $cat = $catRepo->getCatByName($catName);
+
+                // se il gatto non esiste o non è disponibile, reindirizza a /gatti
+                if ($cat === null || $cat->getStatus() !== ListingStatus::Available) {
+                    header('Location: /gatti');
+                    exit;
+                }
+            }
+
+            $old['messaggio'] = $subject;
         }
+
+        
 
         echo View::render('contact/form.php', [
             'headerActiveItem' => HeaderItem::Contact,
@@ -90,7 +109,7 @@ class ContactController
 
         if (!$isLoggedIn) {
             if ($nome === '' || $cognome === '' || $email === '' || $telefono === '' || $messaggio === '') {
-                $errors[] = 'Tutti i campi sono obbligatori.';
+                $errors[] = 'Per favore, compila tutti i campi richiesti.';
             }
         } else {
             $nome      = $nome !== '' ? $nome : $account->getName();
@@ -99,7 +118,7 @@ class ContactController
             $telefono  = $telefono !== '' ? $telefono : ($account->getTelephone() ?? '');
 
             if ($messaggio === '') {
-                $errors[] = 'Tutti i campi sono obbligatori.';
+                $errors[] = 'Scrivi un messaggio prima di inviare.';
             }
         }
 

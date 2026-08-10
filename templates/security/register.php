@@ -12,7 +12,7 @@
 
 <main id="main-content" class="page-container auth-page">
 
-    <a href="javascript:history.back()" class="auth-back-link">&larr; Torna indietro</a>
+    <a href="<?= htmlspecialchars($backUrl ?? '/', ENT_QUOTES, 'UTF-8') ?>" class="auth-back-link">&larr; Torna indietro</a>
 
     <h1 class="auth-title">CatHome</h1>
     <p class="auth-subtitle">Crea il tuo account</p>

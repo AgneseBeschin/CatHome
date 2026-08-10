@@ -69,6 +69,7 @@ CREATE TABLE `annuncio_gatto`
     `data_creazione`       timestamp   NOT NULL DEFAULT current_timestamp(),
     `data_modifica`        timestamp   NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
     PRIMARY KEY (`id`),
+    UNIQUE KEY `nome` (`nome`),
     KEY                    `id_utente_inseritore` (`id_utente_inseritore`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

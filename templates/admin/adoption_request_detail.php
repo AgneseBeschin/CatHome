@@ -9,9 +9,9 @@ $user    = $summary->user;
 $cat     = $summary->cat;
 
 $statusClass = match($request->getStatus()) {
-    AdoptionStatus::Pending  => 'badge-yellow',
-    AdoptionStatus::Accepted => 'badge-green',
-    AdoptionStatus::Rejected => 'badge-red',
+    AdoptionStatus::Pending  => 'badge-pending',
+    AdoptionStatus::Accepted => 'badge-positive',
+    AdoptionStatus::Rejected => 'badge-rejected',
 };
 
 $yesNo = fn(?bool $v) => $v === null ? 'Non indicato' : ($v ? 'Sì' : 'No');
@@ -92,9 +92,9 @@ require __DIR__ . '/../partials/_header.php';
                     <p>
                         <?php
                         $catStatusClass = match($cat->getStatus()) {
-                            ListingStatus::Available   => 'badge-green',
-                            ListingStatus::Unavailable => 'badge-grey',
-                            ListingStatus::Adopted     => 'badge-yellow',
+                            ListingStatus::Available   => 'badge-positive',
+                            ListingStatus::Unavailable => 'badge-unavailable',
+                            ListingStatus::Adopted     => 'badge-pending',
                         };
                         ?>
                         <span class="badge <?= $catStatusClass ?>"><?= $esc($cat->getStatus()->value) ?></span>

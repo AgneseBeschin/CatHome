@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function creaCardHtml(gatto) {
-        let classeGenere = gatto.gender === 'maschio' ? 'sex-m' : 'sex-f';
+        let classeGenere = gatto.gender === 'maschio' ? 'gender-male' : 'gender-female';
         let iconaGenere = gatto.gender === 'maschio' ? '&#9794;' : '&#9792;';
         return '<a href="' + escapeHtml(gatto.url) + '" class="cat-card" aria-label="Vedi dettagli di ' +
             escapeHtml(gatto.name) + ', ' + escapeHtml(gatto.breed) + '">' +

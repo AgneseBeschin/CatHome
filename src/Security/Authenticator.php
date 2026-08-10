@@ -14,9 +14,9 @@ class Authenticator
         $this->userRepository = new UserRepository();
     }
 
-    public function attempt(string $email, string $plainPassword): bool
+    public function attempt(string $identifier, string $plainPassword): bool
     {
-        $user = $this->userRepository->findByEmail($email);
+        $user = $this->userRepository->findByEmailOrUsername($identifier);
         if (!$user || !password_verify($plainPassword, $user->getPassword())) {
             return false;
         }

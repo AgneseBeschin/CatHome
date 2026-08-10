@@ -22,9 +22,9 @@ require __DIR__ . '/../partials/_header.php';
         foreach ($cats as $cat) {
             $firstPhoto = $photos[$cat->getId()][0] ?? null;
             $statusClass = match ($cat->getStatus()) {
-                ListingStatus::Available   => 'badge-green',
-                ListingStatus::Unavailable => 'badge-yellow',
-                ListingStatus::Adopted     => 'badge-grey',
+                ListingStatus::Available   => 'badge-positive',
+                ListingStatus::Unavailable => 'badge-pending',
+                ListingStatus::Adopted     => 'badge-unavailable',
             };
 
             $rows[] = [

@@ -20,10 +20,20 @@ class LoginController
             return;
         }
 
+        $this->storeBackUrl();
+
+        $error = isset($_SESSION['login_error']) ? $_SESSION['login_error'] : null;
+        unset($_SESSION['login_error']);
+
+        $success = isset($_GET['registered']) ? 'Registrazione completata. Accedi con le tue credenziali.' : null;
+
+        $backUrl = $_SESSION['auth_back_url'] ?? '/';
+
         echo View::render('security/login.php', [
             'headerActiveItem' => HeaderItem::Home,
-            'error'            => null,
-            'success'          => isset($_GET['registered']) ? 'Registrazione completata. Accedi con le tue credenziali.' : null,
+            'error'            => $error,
+            'success'          => $success,
+            'backUrl'          => $backUrl,
         ]);
     }
 
@@ -33,22 +43,43 @@ class LoginController
         $password = $_POST['password'] ?? '';
 
         if ($email === '' || $password === '') {
-            echo View::render('security/login.php', [
-                'headerActiveItem' => HeaderItem::Home,
-                'error'            => 'Compila tutti i campi.',
-            ]);
-            return;
+            $_SESSION['login_error'] = 'Compila tutti i campi.';
+            header('Location: /login');
+            exit;
         }
 
         $authenticator = new Authenticator();
         if ($authenticator->attempt($email, $password)) {
-            header('Location: /');
+            $targetUrl = $_SESSION['auth_back_url'] ?? '/';
+            unset($_SESSION['auth_back_url']);
+            header('Location: ' . $targetUrl);
             exit;
         }
 
-        echo View::render('security/login.php', [
-            'headerActiveItem' => HeaderItem::Home,
-            'error'            => 'Credenziali non valide.',
-        ]);
+        $_SESSION['login_error'] = 'Credenziali non valide.';
+        header('Location: /login');
+        exit;
+    }
+
+    private function storeBackUrl(): void
+    {
+        if (isset($_SESSION['login_error'])) {
+            return;
+        }
+
+        $referer = $_SERVER['HTTP_REFERER'] ?? '';
+        $host    = $_SERVER['HTTP_HOST'] ?? '';
+
+        if ($referer !== '' && str_contains($referer, $host)) {
+            $path = parse_url($referer, PHP_URL_PATH);
+            if ($path !== '/login' && $path !== '/registrazione') {
+                $_SESSION['auth_back_url'] = $referer;
+                return;
+            }
+        }
+
+        if (!isset($_SESSION['auth_back_url'])) {
+            $_SESSION['auth_back_url'] = '/';
+        }
     }
 }
