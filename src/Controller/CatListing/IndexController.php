@@ -49,6 +49,7 @@ class IndexController
         $isAvailable = $cat->getStatus() === ListingStatus::Available;
 
         echo View::render('cat/index.php', [
+            'pageTitle'        => 'Scheda di ' . $cat->getName(),
             'cat'              => $cat,
             'photos'           => $photos,
             'galleryJson'      => $galleryJson,

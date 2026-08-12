@@ -38,6 +38,7 @@ class ContactController
     {
         if (($_GET['success'] ?? null) === '1') {
             echo View::render('contact/form.php', [
+                'pageTitle'        => 'Contattaci',
                 'headerActiveItem' => HeaderItem::Contact,
                 'errors'           => [],
                 'old'              => [],
@@ -87,6 +88,7 @@ class ContactController
         
 
         echo View::render('contact/form.php', [
+            'pageTitle'        => 'Contattaci',
             'headerActiveItem' => HeaderItem::Contact,
             'errors'           => [],
             'old'              => $old,
@@ -128,6 +130,7 @@ class ContactController
 
         if (!empty($errors)) {
             echo View::render('contact/form.php', [
+                'pageTitle'        => 'Contattaci',
                 'headerActiveItem' => HeaderItem::Contact,
                 'errors'           => $errors,
                 'old'              => $old,

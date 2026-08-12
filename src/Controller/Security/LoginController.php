@@ -30,6 +30,7 @@ class LoginController
         $backUrl = $_SESSION['auth_back_url'] ?? '/';
 
         echo View::render('security/login.php', [
+            'pageTitle'        => 'Accedi',
             'headerActiveItem' => HeaderItem::Home,
             'error'            => $error,
             'success'          => $success,

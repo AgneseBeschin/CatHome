@@ -15,6 +15,7 @@ class DonateController
         ];
 
         echo View::render('donate.php', [
+            'pageTitle'        => 'Dona ora',
             'headerActiveItem' => HeaderItem::Donate ?? HeaderItem::Home,
             'breadcrumbs'      => $breadcrumbs,
         ]);

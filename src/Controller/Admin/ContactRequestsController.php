@@ -20,6 +20,7 @@ class ContactRequestsController
         $leadRepository = new LeadRepository();
 
         echo View::render('admin/contact_requests.php', [
+            'pageTitle'        => 'Richieste di Contatto',
             'leads'            => $leadRepository->getAll(),
             'headerActiveItem' => HeaderItem::Admin,
             'adminActiveItem'  => AdminNavItem::Leads,

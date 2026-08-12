@@ -36,8 +36,12 @@ $hasMicrochip = $cat->isHasMicrochip();
                 <div class="gallery-controls-bar">
                     <span class="gallery-counter" id="imgCounter" aria-live="polite">1 / <?= $totalImages ?></span>
                     <div class="gallery-arrows">
-                        <button type="button" id="prevBtn" class="nav-arrow" aria-label="Immagine precedente">&lt;</button>
-                        <button type="button" id="nextBtn" class="nav-arrow" aria-label="Immagine successiva">&gt;</button>
+                        <button type="button" id="prevBtn" class="nav-arrow" aria-label="Immagine precedente">
+                            <span aria-hidden="true">&lt;</span>
+                        </button>
+                        <button type="button" id="nextBtn" class="nav-arrow" aria-label="Immagine successiva">
+                            <span aria-hidden="true">&gt;</span>
+                        </button>
                     </div>
                 </div>
             </div>

@@ -67,6 +67,7 @@ class AdoptionController
 
             if (!empty($errors)) {
                 echo View::render('adoption/request_form.php', [
+                    'pageTitle'        => 'Richiesta di Adozione per ' . $cat->getName(),
                     'cat'              => $cat,
                     'request'          => $existing,
                     'errors'           => $errors,
@@ -99,6 +100,7 @@ class AdoptionController
         }
 
         echo View::render('adoption/request_form.php', [
+            'pageTitle'        => 'Richiesta di Adozione per ' . $cat->getName(),
             'cat'              => $cat,
             'request'          => $existing,
             'headerActiveItem' => HeaderItem::OurCats,

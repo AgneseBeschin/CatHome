@@ -22,7 +22,7 @@ require 'partials/_header.php'
             </h1>
 
             <p class="hero-subtitle">
-                Benvenuti nel nostro accogliente rifugio. Qui offriamo
+                Vi diamo il benvenuto nel nostro accogliente rifugio. Qui offriamo
                 amore e cure ai gatti in attesa della loro casa per sempre.
             </p>
 

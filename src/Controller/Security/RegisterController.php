@@ -29,6 +29,7 @@ class RegisterController
         $backUrl = $_SESSION['auth_back_url'] ?? '/';
         
         echo View::render('security/register.php', [
+            'pageTitle'        => 'Registrati',
             'headerActiveItem' => HeaderItem::Home,
             'errors'           => $errors,
             'old'              => $old,

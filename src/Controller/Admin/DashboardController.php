@@ -24,6 +24,7 @@ class DashboardController
         $userRepository       = new UserRepository();
 
         echo View::render('admin/dashboard.php', [
+            'pageTitle'         => 'Pannello di Amministrazione',
             'availableCatsCount' => $catListingRepository->countAvailable(),
             'leadsCount'         => $leadRepository->count(),
             'usersCount'         => $userRepository->count(),

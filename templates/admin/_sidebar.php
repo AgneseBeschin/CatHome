@@ -11,16 +11,16 @@ use App\Provider\IconProvider;
     </div>
     <nav class="admin-sidebar-nav" aria-label="Navigazione amministrazione">
         <a href="/admin" class="admin-sidebar-link<?= $adminActiveItem === AdminNavItem::Dashboard ? ' active' : '' ?>">
-            <span class="icon"><?= IconProvider::get('dashboard') ?></span> <span lang="en">Dashboard</span>
+            <span class="icon" aria-hidden="true"><?= IconProvider::get('dashboard') ?></span> <span lang="en">Dashboard</span>
         </a>
         <a href="/admin/contatti" class="admin-sidebar-link<?= $adminActiveItem === AdminNavItem::Leads ? ' active' : '' ?>">
-            <span class="icon"><?= IconProvider::get('mail') ?></span> <span lang="en">Leads</span>
+            <span class="icon"aria-hidden="true" ><?= IconProvider::get('mail') ?></span> <span lang="en">Leads</span>
         </a>
         <a href="/admin/gatti" class="admin-sidebar-link<?= $adminActiveItem === AdminNavItem::Gatti ? ' active' : '' ?>">
-            <span class="icon"><?= IconProvider::get('cat') ?></span> Gatti
+            <span class="icon" aria-hidden="true"><?= IconProvider::get('cat') ?></span> Gatti
         </a>
         <a href="/admin/richieste" class="admin-sidebar-link<?= $adminActiveItem === AdminNavItem::AdoptionRequests ? ' active' : '' ?>">
-            <span class="icon"><?= IconProvider::get('heart') ?></span> Richieste Adozione
+            <span class="icon" aria-hidden="true"><?= IconProvider::get('heart') ?></span> Richieste Adozione
         </a>
     </nav>
 </aside>

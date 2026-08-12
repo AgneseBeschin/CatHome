@@ -11,7 +11,7 @@ require __DIR__ . '/../partials/_header.php';
     <div class="admin-content">
 
         <div class="admin-page-header">
-            <h1>Bentornato, <span lang="en">Admin</span> 👋</h1>
+            <h1>Ciao, <span lang="en">Admin</span> 👋</h1>
             <p class="admin-page-subtitle">Pronti a trovare casa a qualche micio? Ecco cosa c'è da fare oggi.</p>
         </div>
 

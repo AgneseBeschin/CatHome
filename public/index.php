@@ -108,7 +108,7 @@ switch ($requestUri) {
 
     default:
         http_response_code(404);
-        include 'pages/404.php';
+        require __DIR__ . '/../templates/404.php';
         exit;
 }
 

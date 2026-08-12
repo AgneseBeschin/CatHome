@@ -21,6 +21,7 @@ class AdoptionRequestsController
         $summaries  = $repository->getAllRequests();
 
         echo View::render('admin/adoption_requests.php', [
+            'pageTitle'        => 'Richieste di Adozione',
             'summaries'        => $summaries,
             'headerActiveItem' => HeaderItem::Admin,
             'adminActiveItem'  => AdminNavItem::AdoptionRequests,

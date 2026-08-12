@@ -53,6 +53,7 @@ class AdoptionRequestDetailController
         }
 
         echo View::render('admin/adoption_request_detail.php', [
+            'pageTitle'        => 'Dettaglio Richiesta #' . $id . ' - Admin',
             'summary'          => $summary,
             'headerActiveItem' => HeaderItem::Admin,
             'adminActiveItem'  => AdminNavItem::AdoptionRequests,

@@ -28,6 +28,7 @@ class CatsController
         }
 
         echo View::render('admin/cats.php', [
+            'pageTitle'        => 'Gestione Gatti',
             'cats'             => $cats,
             'photos'           => $photos,
             'headerActiveItem' => HeaderItem::Admin,

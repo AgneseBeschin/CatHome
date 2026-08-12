@@ -15,6 +15,7 @@ class AboutController
         ];
 
         echo View::render('about.php', [
+            'pageTitle'        => 'Chi Siamo',
             'headerActiveItem' => HeaderItem::About,
             'breadcrumbs'      => $breadcrumbs,
         ]);

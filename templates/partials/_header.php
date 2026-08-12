@@ -10,7 +10,7 @@ use App\Security\Authenticator;
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>CatHome - Troviamo la tua metà felina</title>
+    <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') . ' - CatHome' : 'CatHome - Troviamo la tua metà felina' ?></title>
 
     <link rel="stylesheet" href="/assets/css/style.css"/>
     <link rel="icon" href="/media/images/logo.png"/>
@@ -48,15 +48,15 @@ use App\Security\Authenticator;
             <div class="user-area">
                 <button type="button" id="profileDropdownBtn" class="btn-profile" aria-expanded="false"
                         aria-controls="profileDropdown" aria-label="Apri menu utente">
-                    <span class="icon"><?= IconProvider::get('user') ?></span>
+                    <span class="icon" aria-hidden="true"><?= IconProvider::get('user') ?></span>
                 </button>
 
-                <div class="dropdown-menu" id="profileDropdown" aria-label="Sottomenu Utente">
+                <div class="dropdown-menu" id="profileDropdown" role="menu" aria-label="Sottomenu Utente">
                     <?php if (Authenticator::isAdmin()): ?>
-                    <a href="/admin">Pannello Admin</a>
+                    <a href="/admin" role="menuitem">Pannello Admin</a>
                     <?php endif; ?>
-                    <a href="/profilo">Il mio Profilo</a>
-                    <a href="/logout" lang="en">Logout</a>
+                    <a href="/profilo" role="menuitem">Il mio Profilo</a>
+                    <a href="/logout" role="menuitem" lang="en">Logout</a>
                 </div>
             </div>
             <?php else: ?>

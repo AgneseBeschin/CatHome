@@ -16,6 +16,7 @@ class ProfileController
         }
 
         echo View::render('security/profile.php', [
+            'pageTitle'        => 'Il mio Profilo',
             'headerActiveItem' => HeaderItem::Home,
         ]);
     }

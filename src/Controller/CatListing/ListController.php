@@ -46,6 +46,7 @@ class ListController
         ];
 
         echo View::render('cat/list.php', [
+            'pageTitle'         => 'I nostri gatti',
             'cats'              => $cats,
             'photos'            => $photos,
             'catalogoGattiJson' => json_encode($catalogoGatti, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
