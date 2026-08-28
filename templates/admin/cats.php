@@ -29,7 +29,7 @@ require __DIR__ . '/../partials/_header.php';
 
             $rows[] = [
                 '<img'
-                    . ' src="' . htmlspecialchars($firstPhoto?->getPath() ?? 'media/images/default-cat.jpg', ENT_QUOTES, 'UTF-8') . '"'
+                    . ' src="' . htmlspecialchars($firstPhoto?->getPath() ?? '/media/images/default-cat.jpg', ENT_QUOTES, 'UTF-8') . '"'
                     . ' alt="' . htmlspecialchars($firstPhoto?->getAltText() ?? $cat->getName(), ENT_QUOTES, 'UTF-8') . '"'
                     . ' class="admin-thumb" loading="lazy" />',
                 htmlspecialchars($cat->getName(), ENT_QUOTES, 'UTF-8'),

@@ -35,7 +35,7 @@ require 'partials/_header.php'
         </div>
 
         <div class="hero-image-container">
-            <img src="media/images/hero-cat.jpg" alt="Primo piano di un gatto che guarda in camera" class="hero-img"/>
+            <img src="/media/images/hero-cat.jpg" alt="Primo piano di un gatto che guarda in camera" class="hero-img"/>
         </div>
 
     </section>

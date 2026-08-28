@@ -5,9 +5,16 @@ namespace App\Controller\Security;
 use App\Core\View;
 use App\Enum\HeaderItem;
 use App\Security\Authenticator;
+use App\Repository\UserRepository;
 
 class LoginController
 {
+    private UserRepository $userRepository;
+
+    public function __construct(){
+        $this->userRepository = new UserRepository();
+    }
+
     public function __invoke(): void
     {
         if (Authenticator::check()) {
@@ -49,6 +56,14 @@ class LoginController
             exit;
         }
 
+        $user = $this->userRepository->findByEmailOrUsername($email);
+
+        if ($user === null) {
+            $_SESSION['login_error'] = 'Utente non registrato.';
+            header('Location: /login');
+            exit;
+        }
+
         $authenticator = new Authenticator();
         if ($authenticator->attempt($email, $password)) {
             $targetUrl = $_SESSION['auth_back_url'] ?? '/';
@@ -57,7 +72,7 @@ class LoginController
             exit;
         }
 
-        $_SESSION['login_error'] = 'Credenziali non valide.';
+        $_SESSION['login_error'] = 'La password inserita non è corretta.';
         header('Location: /login');
         exit;
     }

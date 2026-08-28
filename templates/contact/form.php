@@ -50,7 +50,6 @@ require __DIR__ . '/../partials/_header.php';
                             type="text"
                             id="nome"
                             name="nome"
-                            placeholder="Il tuo nome"
                             value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="given-name"
                             <?= !$isLoggedIn ? 'required' : '' ?>
@@ -63,7 +62,6 @@ require __DIR__ . '/../partials/_header.php';
                             type="text"
                             id="cognome"
                             name="cognome"
-                            placeholder="Il tuo cognome"
                             value="<?= htmlspecialchars($old['cognome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="family-name"
                             <?= !$isLoggedIn ? 'required' : '' ?>
@@ -76,7 +74,6 @@ require __DIR__ . '/../partials/_header.php';
                             type="email"
                             id="email"
                             name="email"
-                            placeholder="nome@esempio.it"
                             value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="email"
                             <?= !$isLoggedIn ? 'required' : '' ?>
@@ -89,7 +86,6 @@ require __DIR__ . '/../partials/_header.php';
                             type="tel"
                             id="telefono"
                             name="telefono"
-                            placeholder="+39 ..."
                             value="<?= htmlspecialchars($old['telefono'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="tel"
                             <?= !$isLoggedIn ? 'required' : '' ?>
@@ -102,7 +98,6 @@ require __DIR__ . '/../partials/_header.php';
                             id="messaggio"
                             name="messaggio"
                             rows="5"
-                            placeholder="Raccontaci come possiamo aiutarti..."
                             maxlength="2000"
                             required
                         ><?= htmlspecialchars($old['messaggio'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>

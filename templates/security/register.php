@@ -38,8 +38,10 @@
                         name="username"
                         value="<?= htmlspecialchars($old['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="username"
+                        aria-describedby="username-hint"
                         required
                     />
+                    <p id="username-hint" class="helper-text">Il tuo nome utente che userai per accedere (ad esempio: <code>mario_rossi</code>)</p>
                 </div>
 
                 <div class="login-field">
@@ -85,8 +87,10 @@
                         id="password"
                         name="password"
                         autocomplete="new-password"
+                        aria-describedby="password-hint"
                         required
                     />
+                    <p id="password-hint" class="helper-text">Almeno 8 caratteri fra cui una lettera maiuscola, un numero e un simbolo</p>
                 </div>
 
                 <div class="login-field">
@@ -110,7 +114,7 @@
                 Hai già un account? <a href="/login" class="auth-link">Accedi</a>
             </p>
 
-            <img src="media/images/cat-peek.png" alt="" class="auth-cat-peek"/>
+            <img src="/media/images/cat-peek.png" alt="" class="auth-cat-peek"/>
 
         </div>
     </div>

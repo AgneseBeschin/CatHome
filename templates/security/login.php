@@ -66,7 +66,7 @@
                 Prima volta su CatHome? <a href="/registrazione" class="auth-link">Crea un account</a>
             </p>
 
-            <img src="media/images/cat-peek.png" alt="" class="auth-cat-peek"/>
+            <img src="/media/images/cat-peek.png" alt="" class="auth-cat-peek"/>
 
         </div>
     </div>
