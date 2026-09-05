@@ -1,3 +1,7 @@
+<?php
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+?>
+
 <footer>
     <div class="footer-content">
         
@@ -15,11 +19,41 @@
         <div class="footer-col">
             <h3>Menu</h3>
             <ul>
-                <li><a href="/" lang="en">Homepage</a></li>
-                <li><a href="/gatti">I nostri gatti</a></li>
-                <li><a href="/chi-siamo">Chi siamo</a></li>
-                <li><a href="/dona">Dona ora</a></li>
-                <li><a href="/dove-trovarci">Dove puoi trovarci</a></li>
+                <li>
+                    <?php if ($currentPath === '/'): ?>
+                        <span class="active" aria-current="page" lang="en">Homepage</span>
+                    <?php else: ?>
+                        <a href="/" lang="en">Homepage</a>
+                    <?php endif; ?>
+                </li>
+                <li>
+                    <?php if ($currentPath === '/gatti'): ?>
+                        <span class="active" aria-current="page">I nostri gatti</span>
+                    <?php else: ?>
+                        <a href="/gatti">I nostri gatti</a>
+                    <?php endif; ?>
+                </li>
+                <li>
+                    <?php if ($currentPath === '/chi-siamo'): ?>
+                        <span class="active" aria-current="page">Chi siamo</span>
+                    <?php else: ?>
+                        <a href="/chi-siamo">Chi siamo</a>
+                    <?php endif; ?>
+                </li>
+                <li>
+                    <?php if ($currentPath === '/dona'): ?>
+                        <span class="active" aria-current="page">Dona ora</span>
+                    <?php else: ?>
+                        <a href="/dona">Dona ora</a>
+                    <?php endif; ?>
+                </li>
+                <li>
+                    <?php if ($currentPath === '/dove-trovarci'): ?>
+                        <span class="active" aria-current="page">Dove puoi trovarci</span>
+                    <?php else: ?>
+                        <a href="/dove-trovarci">Dove puoi trovarci</a>
+                    <?php endif; ?>
+                </li>
             </ul>
         </div>
 
@@ -28,7 +62,13 @@
             <ul>
                 <li>Tel: <a href="tel:+393334444222">+39 333 4444 222</a></li>
                 <li><span lang="en">Mail</span>: <a href="mailto:info@cathome.it">info@cathome.it</a></li>
-                <li><a href="/contatti">Inviaci un messaggio</a></li>
+                <li>
+                    <?php if ($currentPath === '/contatti'): ?>
+                        <span class="active" aria-current="page">Inviaci un messaggio</span>
+                    <?php else: ?>
+                        <a href="/contatti">Inviaci un messaggio</a>
+                    <?php endif; ?>
+                </li>
             </ul>
         </div>
 

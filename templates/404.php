@@ -25,4 +25,4 @@ require 'partials/_header.php';
 
 </main>
 
-<?php require 'partials/_footer.html'; ?>
+<?php require 'partials/_footer.php'; ?>
