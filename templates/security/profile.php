@@ -34,4 +34,4 @@ require __DIR__ . '/../partials/_header.php';
 
 </main>
 
-<?php require __DIR__ . '/../partials/_footer.php' ?>
+<?php require __DIR__ . '/../partials/_footer.html' ?>

@@ -37,4 +37,4 @@
 
 </main>
 
-<?php require 'partials/_footer.php'; ?>
+<?php require 'partials/_footer.html'; ?>

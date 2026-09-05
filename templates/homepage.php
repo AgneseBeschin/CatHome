@@ -54,5 +54,5 @@ require 'partials/_header.php'
 </main>
 
 <?php
-require 'partials/_footer.php'
+require 'partials/_footer.html'
 ?>

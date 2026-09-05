@@ -160,21 +160,14 @@ header {
     gap: 1.875rem;
 }
 
-.main-nav a, 
-.main-nav a:visited,
-.main-nav span.active {
+.main-nav a, .main-nav a:visited {
     font-weight: 500;
     font-size: 1.125rem;
+    color: var(--white); 
     letter-spacing: 0.09375rem;
     padding: 0.3125rem 0;
     position: relative;
-    display: inline-block;
     text-decoration: none;
-}
-
-/* colore dei link normali */
-.main-nav a, .main-nav a:visited {
-    color: var(--white); 
 }
 
 .main-nav a:hover, .main-nav a:focus { 
@@ -182,11 +175,10 @@ header {
     text-decoration: none;
 }
 
-/* stato attivo: si applica allo <span> del logo (non cliccabile) */
-.main-nav span.active, .main-nav [aria-current="page"] {
+/* Stato Attivo */
+.main-nav a.active {
     color: var(--accent-color); 
     font-weight: 600;
-    cursor: default;
 }
 
 /* AZIONI A DESTRA (Dona + Profilo) */
@@ -302,16 +294,10 @@ header {
     text-decoration: underline; 
 }
 
-.breadcrumbs span[aria-hidden="true"] { 
+.breadcrumbs span { 
     margin: 0 0.5rem; 
-    color: #4b5563; 
-}
-
-.breadcrumbs span[aria-current="page"] {
-    margin: 0;
-    color: var(--primary-text);
-    font-weight: 600;
-}
+    color: #9ca3af; 
+} 
 
 /* =========================================
    5. FOOTER
@@ -355,12 +341,6 @@ footer {
 .footer-col a:hover, .footer-col a:focus { 
     color: var(--accent-color); 
     text-decoration: none;
-}
-
-/* voce attiva/pagina corrente nel footer (differenziata e non cliccabile)*/
-.footer-col span.active, .footer-col [aria-current="page"] {
-    color: var(--accent-color);
-    cursor: default;
 }
 
 .footer-bottom {
@@ -619,7 +599,7 @@ footer {
     color: #555;
 }
 
-/* bottone Torna Su */
+/* Bottone Torna Su */
 #backToTopBtn {
     position: fixed;
     bottom: 2rem;

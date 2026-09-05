@@ -107,5 +107,5 @@ require __DIR__ . '/../partials/_header.php'
     <script src="/assets/js/backToTop.js"></script>
 
 <?php
-require __DIR__ . '/../partials/_footer.php'
+require __DIR__ . '/../partials/_footer.html'
 ?>
