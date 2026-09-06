@@ -1,9 +1,30 @@
 <?php
 
+/**
+ * Prefisso di installazione del sito: stringa vuota se il progetto sta nella radice del
+ * server, '/cathome' se sta in una sottocartella. SCRIPT_NAME è il path del front
+ * controller ('/index.php' oppure '/cathome/index.php'), quindi la sua directory è
+ * esattamente il prefisso da anteporre a ogni URL interna (requisito §6.3, link relativi).
+ *
+ * SCRIPT_NAME lo fornisce il server: se non ha la forma di un path lo si scarta, perché
+ * altrimenti finirebbe non filtrato in un centinaio di href e in ogni header('Location:').
+ */
+$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+define('BASE_PATH', preg_match('#^(/[A-Za-z0-9._~-]+)*$#', $base) ? $base : '');
+
+/**
+ * URL interna: u('/gatti') vale '/gatti' in radice e '/cathome/gatti' in sottocartella.
+ * Da usare in ogni href/src/action dei template e in ogni header('Location: ').
+ */
+function u(string $path = '/'): string
+{
+    return BASE_PATH . $path;
+}
+
 // gestione dei file statici (CSS, JS, immagini) per il server integrato di PHP
 if (php_sapi_name() === 'cli-server') {
     $url = parse_url($_SERVER['REQUEST_URI']);
-    $file = __DIR__ . $url['path'];
+    $file = __DIR__ . substr($url['path'], strlen(BASE_PATH));
     if (is_file($file)) {
         return false;
     }
@@ -34,7 +55,9 @@ spl_autoload_register(function ($class) {
     }
 });
 
+// via il prefisso di installazione: i case restano quelli della radice
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$requestUri = '/' . ltrim(substr($requestUri, strlen(BASE_PATH)), '/');
 switch ($requestUri) {
 
     case '/':
@@ -86,6 +109,10 @@ switch ($requestUri) {
         $controller = new Security\ProfileController();
         break;
 
+    case '/profilo/modifica':
+        $controller = new Security\ProfileEditController();
+        break;
+
     case '/admin':
         $controller = new Admin\DashboardController();
         break;
@@ -96,6 +123,10 @@ switch ($requestUri) {
 
     case '/admin/gatti':
         $controller = new Admin\CatsController();
+        break;
+
+    case '/admin/gatto':
+        $controller = new Admin\CatFormController();
         break;
 
     case '/admin/richieste':

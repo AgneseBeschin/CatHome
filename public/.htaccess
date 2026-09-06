@@ -1,0 +1,14 @@
+# Front controller per Apache: le richieste che non sono file o directory reali
+# vanno a index.php, che fa da router. Con `php -S` il file non viene letto.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # target relativo: funziona anche installato in una sottocartella, senza RewriteBase
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# public/media/uploads/ non deve essere sfogliabile come elenco
+Options -Indexes
