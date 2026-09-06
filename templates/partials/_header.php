@@ -64,7 +64,15 @@ use App\Security\Authenticator;
                 </div>
             </div>
             <?php else: ?>
-                <a href="<?= u('/login') ?>" class="btn-login">Accedi</a>
+                <?php 
+                    $isAuthActive = ($headerActiveItem ?? null) === HeaderItem::Login;
+                    $isExactLogin = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) === u('/login');
+                ?>
+                <?php if ($isAuthActive && $isExactLogin): ?>
+                    <span class="btn-login active" aria-current="page">Accedi</span>
+                <?php else: ?>
+                    <a href="<?= u('/login') ?>" class="btn-login <?= $isAuthActive ? 'active' : '' ?>">Accedi</a>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>

@@ -28,7 +28,7 @@ class ProfileController
 
         echo View::render('security/profile.php', [
             'pageTitle'        => 'Il mio Profilo',
-            'headerActiveItem' => HeaderItem::Home,
+            'headerActiveItem' => null,
             'user'             => $user,
             'saved'            => isset($_GET['saved']),
             // le richieste sono filtrate per id_utente nella query, non nel template

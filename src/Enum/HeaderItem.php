@@ -10,4 +10,5 @@ enum HeaderItem: string
     case Contact = 'contact';
     case Admin = 'admin';
     case Donate = 'dona';
+    case Login = 'login';
 }

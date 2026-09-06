@@ -196,7 +196,7 @@ class ProfileEditController
 
         echo View::render('security/profile_form.php', [
             'pageTitle'        => 'Modifica profilo',
-            'headerActiveItem' => HeaderItem::Home,
+            'headerActiveItem' => null,
             'user'             => $user,
             'errors'           => $errors,
             'old'              => $old,

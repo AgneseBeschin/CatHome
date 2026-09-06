@@ -31,7 +31,7 @@ class LoginController
 
         echo View::render('security/login.php', [
             'pageTitle'        => 'Accedi',
-            'headerActiveItem' => HeaderItem::Home,
+            'headerActiveItem' => HeaderItem::Login,
             'error'            => $error,
             'success'          => $success,
             'backUrl'          => $backUrl,
