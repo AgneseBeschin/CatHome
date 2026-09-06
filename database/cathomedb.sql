@@ -160,9 +160,9 @@ ALTER TABLE `foto`
 --
 ALTER TABLE `richiesta_adozione`
     ADD CONSTRAINT `richiesta_adozione_ibfk_1` FOREIGN KEY (`id_utente`) REFERENCES `utente` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `richiesta_adozione_ibfk_2` FOREIGN KEY (`id_annuncio`) REFERENCES `annuncio_gatto` (`id`) ON
-DELETE
-CASCADE,
+  -- RESTRICT e non CASCADE: cancellare un annuncio non deve distruggere le richieste che gli
+  -- utenti hanno scritto, tanto meno quelle già accettate. L'admin deve gestirle prima.
+  ADD CONSTRAINT `richiesta_adozione_ibfk_2` FOREIGN KEY (`id_annuncio`) REFERENCES `annuncio_gatto` (`id`) ON DELETE RESTRICT,
   ADD CONSTRAINT `richiesta_adozione_ibfk_3` FOREIGN KEY (`id_admin_gestore`) REFERENCES `utente` (`id`) ON DELETE
 SET NULL;
 
