@@ -15,13 +15,13 @@ class AdoptionRequestDetailController
     public function __invoke(): void
     {
         if (!Authenticator::isAdmin()) {
-            header('Location: /');
+            header('Location: ' . u('/'));
             exit;
         }
 
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         if (!$id) {
-            header('Location: /admin/richieste');
+            header('Location: ' . u('/admin/richieste'));
             exit;
         }
 
@@ -42,13 +42,13 @@ class AdoptionRequestDetailController
                 }
             }
 
-            header('Location: /admin/richiesta?id=' . $id);
+            header('Location: ' . u('/admin/richiesta') . '?id=' . $id);
             exit;
         }
 
         $summary = $requestRepo->findDetailById($id);
         if (!$summary) {
-            header('Location: /admin/richieste');
+            header('Location: ' . u('/admin/richieste'));
             exit;
         }
 
@@ -58,7 +58,7 @@ class AdoptionRequestDetailController
             'headerActiveItem' => HeaderItem::Admin,
             'adminActiveItem'  => AdminNavItem::AdoptionRequests,
             'breadcrumbs'      => [
-                ['href' => '/admin/richieste', 'label' => 'Richieste di adozione'],
+                ['href' => u('/admin/richieste'), 'label' => 'Richieste di adozione'],
                 ['href' => '#', 'label' => 'Richiesta #' . $summary->request->getId()],
             ],
         ]);

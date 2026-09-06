@@ -25,10 +25,6 @@ class AdoptionRequest
     private ?\DateTime $createdAt = null;
     private ?\DateTime $updatedAt = null;
 
-    /**
-     * Getters and Setters
-     */
-
     public function getId(): ?int
     {
         return $this->id;

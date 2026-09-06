@@ -27,13 +27,13 @@ require __DIR__ . '/../partials/_header.php';
 
             $rows[] = [
                 $summary->request->getId(),
-                '<a href="/dettaglio-gatto?id=' . $summary->cat->getId() . '" class="admin-link">'
+                '<a href="' . u('/dettaglio-gatto') . '?id=' . $summary->cat->getId() . '" class="admin-link">'
                     . htmlspecialchars($summary->cat->getName(), ENT_QUOTES, 'UTF-8') . '</a>',
                 htmlspecialchars($summary->user->getName() . ' ' . $summary->user->getSurname(), ENT_QUOTES, 'UTF-8'),
                 htmlspecialchars($summary->user->getEmail(), ENT_QUOTES, 'UTF-8'),
                 '<span class="badge ' . $statusClass . '">' . htmlspecialchars($summary->request->getStatus()->value, ENT_QUOTES, 'UTF-8') . '</span>',
                 $summary->request->getCreatedAt()?->format('d/m/Y'),
-                '<a href="/admin/richiesta?id=' . $summary->request->getId() . '" class="admin-link">Dettagli</a>',
+                '<a href="' . u('/admin/richiesta') . '?id=' . $summary->request->getId() . '" class="admin-link">Dettagli</a>',
             ];
         }
         $ariaLabel = 'Elenco richieste di adozione';

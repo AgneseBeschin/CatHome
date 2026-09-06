@@ -22,6 +22,23 @@ class AdoptionRequestRepository
     /** @return AdoptionRequestSummary[] */
     public function getAllRequests(): array
     {
+        return $this->findSummaries();
+    }
+
+    /**
+     * Le richieste di un solo utente: `id_utente` è nel WHERE, non nella query string,
+     * così la lista del profilo non può mostrare i dati di qualcun altro.
+     *
+     * @return AdoptionRequestSummary[]
+     */
+    public function findByUser(int $userId): array
+    {
+        return $this->findSummaries($userId);
+    }
+
+    /** @return AdoptionRequestSummary[] */
+    private function findSummaries(?int $userId = null): array
+    {
         $query = "
             SELECT
                 r.id              AS r_id,
@@ -67,10 +84,17 @@ class AdoptionRequestRepository
             FROM richiesta_adozione r
             JOIN utente u ON r.id_utente = u.id
             JOIN annuncio_gatto g ON r.id_annuncio = g.id
+        " . ($userId !== null ? "WHERE r.id_utente = ?" : "") . "
             ORDER BY r.data_creazione DESC
         ";
 
-        $result = $this->db->query($query);
+        $stmt = $this->db->prepare($query);
+        if ($userId !== null) {
+            $stmt->bind_param('i', $userId);
+        }
+        if (!$stmt->execute()) return [];
+
+        $result = $stmt->get_result();
         $summaries = [];
 
         while ($row = $result->fetch_assoc()) {
@@ -80,6 +104,7 @@ class AdoptionRequestRepository
                 cat:     $this->mapCat($row),
             );
         }
+        $stmt->close();
 
         return $summaries;
     }
@@ -228,6 +253,30 @@ class AdoptionRequestRepository
         $stmt->close();
 
         return $row ? $this->mapRequest($row) : null;
+    }
+
+    /**
+     * Richieste collegate a un annuncio, raggruppate per stato.
+     * Serve a dire all'admin che cosa blocca l'eliminazione, prima che la tenti.
+     *
+     * @return array<string,int> stato => numero di richieste (solo gli stati presenti)
+     */
+    public function countByCat(int $catId): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT status, COUNT(*) AS n FROM richiesta_adozione WHERE id_annuncio = ? GROUP BY status"
+        );
+        $stmt->bind_param('i', $catId);
+        if (!$stmt->execute()) return [];
+
+        $result = $stmt->get_result();
+        $counts = [];
+        while ($row = $result->fetch_assoc()) {
+            $counts[(string) $row['status']] = (int) $row['n'];
+        }
+        $stmt->close();
+
+        return $counts;
     }
 
     public function insert(AdoptionRequest $request): int

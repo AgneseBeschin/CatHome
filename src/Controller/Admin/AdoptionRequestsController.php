@@ -13,7 +13,7 @@ class AdoptionRequestsController
     public function __invoke(): void
     {
         if (!Authenticator::isAdmin()) {
-            header('Location: /');
+            header('Location: ' . u('/'));
             exit;
         }
 

@@ -16,13 +16,13 @@ class AdoptionController
     public function __invoke(): void
     {
         if (!Authenticator::check()) {
-            header('Location: /login');
+            header('Location: ' . u('/login'));
             exit;
         }
 
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         if (!$id) {
-            header('Location: /gatti');
+            header('Location: ' . u('/gatti'));
             exit;
         }
 
@@ -31,25 +31,37 @@ class AdoptionController
 
         $cat = $catListingRepository->getCatById($id);
         if (!$cat) {
-            header('Location: /gatti');
-            exit;
-        }
-
-        // blocco che impedisce l'accesso al modulo se il gatto è stato adottato o non è disponibile
-        if ($cat->getStatus() !== ListingStatus::Available) {
-            header('Location: /dettaglio-gatto?id=' . $id);
+            header('Location: ' . u('/gatti'));
             exit;
         }
 
         $userId = Authenticator::id();
         $existing = $adoptionRequestRepository->findByUserAndCat($userId, $id);
 
+        // Blocco che impedisce l'accesso al modulo se il gatto è stato adottato o non è disponibile.
+        // Vale solo per chi una richiesta non ce l'ha: chi l'ha scritta deve poterla rileggere anche
+        // dopo la decisione dell'admin, altrimenti perde un dato che ha inserito lui.
+        if (!$existing && $cat->getStatus() !== ListingStatus::Available) {
+            header('Location: ' . u('/dettaglio-gatto') . '?id=' . $id);
+            exit;
+        }
+
+        // Una richiesta già accettata o rifiutata è sola lettura: l'admin ci ha basato una decisione
+        // (e l'approvazione ha già marcato il gatto come adottato). Modificarla o cancellarla in
+        // silenzio la falserebbe. Guardia lato server, non solo nel markup.
+        $locked = $existing !== null && $existing->getStatus() !== AdoptionStatus::Pending;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $locked) {
+            header('Location: ' . u('/adotta') . '?id=' . $id);
+            exit;
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $action = $_POST['action'] ?? 'save';
 
             if ($action === 'delete' && $existing) {
                 $adoptionRequestRepository->delete($existing->getId(), $userId);
-                header('Location: /dettaglio-gatto?id=' . $id);
+                header('Location: ' . u('/dettaglio-gatto') . '?id=' . $id);
                 exit;
             }
 
@@ -71,6 +83,7 @@ class AdoptionController
                     'cat'              => $cat,
                     'request'          => $existing,
                     'errors'           => $errors,
+                    'locked'           => $locked,
                     'headerActiveItem' => HeaderItem::OurCats,
                 ]);
                 return;
@@ -95,7 +108,7 @@ class AdoptionController
                 $adoptionRequestRepository->insert($request);
             }
 
-            header('Location: /adotta?id=' . $id);
+            header('Location: ' . u('/adotta') . '?id=' . $id);
             exit;
         }
 
@@ -103,17 +116,22 @@ class AdoptionController
             'pageTitle'        => 'Richiesta di Adozione per ' . $cat->getName(),
             'cat'              => $cat,
             'request'          => $existing,
+            'errors'           => [],
+            'locked'           => $locked,
             'headerActiveItem' => HeaderItem::OurCats,
         ]);
     }
 
-    private function textOrNull(string $value): ?string
+    // mixed + is_string: un campo mandato come desiderio[]=x produce un array, e un array non è
+    // assegnabile a un parametro tipizzato string/?string: PHP lancia TypeError prima ancora di
+    // entrare nel metodo
+    private function textOrNull(mixed $value): ?string
     {
-        $value = trim($value);
+        $value = is_string($value) ? trim($value) : '';
         return $value === '' ? null : $value;
     }
 
-    private function radioOrNull(?string $value): ?bool
+    private function radioOrNull(mixed $value): ?bool
     {
         if ($value === 'si') return true;
         if ($value === 'no') return false;

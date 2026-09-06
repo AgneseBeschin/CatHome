@@ -70,7 +70,7 @@ require __DIR__ . '/../partials/_header.php';
                 <div class="admin-detail-field">
                     <label>Nome</label>
                     <p>
-                        <a href="/dettaglio-gatto?id=<?= $cat->getId() ?>" class="admin-link">
+                        <a href="<?= u('/dettaglio-gatto') ?>?id=<?= $cat->getId() ?>" class="admin-link">
                             <?= $esc($cat->getName()) ?>
                         </a>
                     </p>
@@ -147,10 +147,10 @@ require __DIR__ . '/../partials/_header.php';
 
             <?php if ($request->getStatus() === AdoptionStatus::Pending): ?>
             <div class="admin-detail-actions">
-                <form method="POST" action="/admin/richiesta?id=<?= $request->getId() ?>">
+                <form method="POST" action="<?= u('/admin/richiesta') ?>?id=<?= $request->getId() ?>">
                     <button type="submit" name="action" value="approva" class="btn-approve">Approva</button>
                 </form>
-                <form method="POST" action="/admin/richiesta?id=<?= $request->getId() ?>">
+                <form method="POST" action="<?= u('/admin/richiesta') ?>?id=<?= $request->getId() ?>">
                     <button type="submit" name="action" value="rifiuta" class="btn-reject">Rifiuta</button>
                 </form>
             </div>

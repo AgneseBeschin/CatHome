@@ -2,7 +2,7 @@
 /**
  * @var string $ariaLabel
  * @var string[] $columns
- * @var string[][] $rows each row is an array of already-escaped HTML cell strings
+ * @var string[][] $rows ogni riga è un array di celle HTML già passate per htmlspecialchars
  * @var string $emptyMessage
  */
 ?>
