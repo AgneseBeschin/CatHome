@@ -16,7 +16,7 @@ class LocationController
 
         echo View::render('location.php', [
             'pageTitle'        => 'Dove puoi trovarci',
-            'headerActiveItem' => HeaderItem::About,
+            'headerActiveItem' => null,
             'breadcrumbs'      => $breadcrumbs,
         ]);
     }
