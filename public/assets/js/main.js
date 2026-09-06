@@ -12,6 +12,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // rimozione dei link circolari: un link che punta alla pagina corrente
+    // perde l'href e viene marcato come pagina corrente per gli screen reader
+    document.querySelectorAll('a[href]').forEach(function(link) {
+        if (link.hash || link.origin !== window.location.origin) {
+            return;
+        }
+        if (link.pathname !== window.location.pathname || link.search !== window.location.search) {
+            return;
+        }
+
+        link.removeAttribute('href');
+        link.removeAttribute('aria-label');
+        link.setAttribute('aria-current', 'page');
+    });
+
     // funzione per messaggi alert personalizzati
     // possiamo aggiugere css bellino
     window.mostraAlert = function(messaggio) {

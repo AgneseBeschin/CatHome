@@ -1,40 +1,47 @@
-// Gestione menu profilo
+// Gestione menu profilo e menu di navigazione su mobile
 
 document.addEventListener('DOMContentLoaded', function() {
-    var bottoneProfilo = document.getElementById("profileDropdownBtn");
-    var menuTendina = document.getElementById("profileDropdown");
 
-    if (bottoneProfilo && menuTendina) {
-        
-        // 1. Gestione Click
-        bottoneProfilo.addEventListener('click', function(evento) {
-            evento.stopPropagation();
-            
+    // Comportamento comune ai due menu a tendina dell'header:
+    // click per aprire/chiudere, chiusura cliccando fuori e con Esc.
+    function gestisciTendina(bottone, menuTendina) {
+        if (!bottone || !menuTendina) {
+            return;
+        }
+
+        // Niente stopPropagation: il click deve arrivare a window, così aprire
+        // un menu chiude l'altro (il controllo qui sotto evita l'auto-chiusura).
+        bottone.addEventListener('click', function() {
             var isOpen = menuTendina.classList.toggle("show");
-            
-            bottoneProfilo.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            bottone.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
 
-        // 2. Chiusura se l'utente clicca fuori dal menu
         window.addEventListener('click', function(event) {
             if (menuTendina.classList.contains('show')) {
-                // Verifica sicura: chiudi solo se il click NON è dentro il bottone e NON è dentro il menu
-                if (!bottoneProfilo.contains(event.target) && !menuTendina.contains(event.target)) {
+                if (!bottone.contains(event.target) && !menuTendina.contains(event.target)) {
                     menuTendina.classList.remove('show');
-                    bottoneProfilo.setAttribute('aria-expanded', 'false'); // Resetta lo stato
+                    bottone.setAttribute('aria-expanded', 'false');
                 }
             }
         });
 
-        // 3. Chiusura con tasto Esc
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape' && menuTendina.classList.contains('show')) {
                 menuTendina.classList.remove('show');
-                bottoneProfilo.setAttribute('aria-expanded', 'false');
-                
-                // Riporta il focus visibile sul bottone dopo aver chiuso il menu
-                bottoneProfilo.focus(); 
+                bottone.setAttribute('aria-expanded', 'false');
+                bottone.focus();
             }
         });
     }
+
+    gestisciTendina(
+        document.getElementById("profileDropdownBtn"),
+        document.getElementById("profileDropdown")
+    );
+
+    gestisciTendina(
+        document.getElementById("navToggleBtn"),
+        document.getElementById("mainNavList")
+    );
 });
