@@ -57,6 +57,8 @@ class LoginController
             exit;
         }
 
+        // Un solo messaggio per "utente inesistente" e "password errata": distinguerli direbbe
+        // a chi prova le credenziali quali account esistono (enumerazione degli utenti).
         $_SESSION['login_error'] = 'Credenziali non valide.';
         header('Location: ' . u('/login'));
         exit;

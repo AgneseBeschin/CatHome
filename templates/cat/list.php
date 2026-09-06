@@ -89,6 +89,11 @@ require __DIR__ . '/../partials/_header.php'
                     }
                     ?>
                 </div>
+
+                <a href="#main-content" id="backToTopBtn" class="btn-hero" aria-label="Torna all'inizio della pagina" aria-hidden="true" tabindex="-1">
+                    Torna su
+                </a>
+
             <?php endif; ?>
         </section>
 
@@ -98,6 +103,8 @@ require __DIR__ . '/../partials/_header.php'
         let filtriAttivi = <?= $activeFiltersJson ?>;
         const catalogoGatti = <?= $catalogoGattiJson ?>;
     </script>
+
+    <script src="<?= u('/assets/js/backToTop.js') ?>"></script>
 
 <?php
 require __DIR__ . '/../partials/_footer.html'

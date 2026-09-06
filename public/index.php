@@ -1,13 +1,10 @@
 <?php
 
 /**
- * Prefisso di installazione del sito: stringa vuota se il progetto sta nella radice del
- * server, '/cathome' se sta in una sottocartella. SCRIPT_NAME è il path del front
- * controller ('/index.php' oppure '/cathome/index.php'), quindi la sua directory è
- * esattamente il prefisso da anteporre a ogni URL interna (requisito §6.3, link relativi).
- *
- * SCRIPT_NAME lo fornisce il server: se non ha la forma di un path lo si scarta, perché
- * altrimenti finirebbe non filtrato in un centinaio di href e in ogni header('Location:').
+ * Prefisso di installazione: '' in radice, '/cathome' in sottocartella (requisito §6.3).
+ * dirname(SCRIPT_NAME) è il prefisso da anteporre a ogni URL interna.
+ * SCRIPT_NAME arriva dal server: se non ha forma di path si scarta, altrimenti finirebbe
+ * non filtrato in ogni href e in ogni header('Location:').
  */
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 define('BASE_PATH', preg_match('#^(/[A-Za-z0-9._~-]+)*$#', $base) ? $base : '');
