@@ -1,3 +1,6 @@
+<?php
+    require __DIR__ . '/../partials/_header.php';
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -11,8 +14,6 @@
 <body class="auth-body">
 
 <main id="main-content" class="page-container auth-page">
-
-    <a href="<?= htmlspecialchars($backUrl ?? u('/'), ENT_QUOTES, 'UTF-8') ?>" class="auth-back-link">&#8592; Torna indietro</a>
 
     <h1 class="auth-title">CatHome</h1>
     <p class="auth-subtitle">Crea il tuo account</p>
@@ -129,3 +130,4 @@
 
 </body>
 </html>
+<?php require __DIR__ . '/../partials/_footer.html'; ?>
