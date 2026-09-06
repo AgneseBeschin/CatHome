@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Registrati - CatHome</title>
 
-    <link rel="stylesheet" href="/assets/css/style.css"/>
+    <link rel="stylesheet" href="<?= u('/assets/css/style.css') ?>"/>
     <link rel="icon" href="data:;base64,iVBORw0KGgo="/>
 </head>
 <body class="auth-body">
 
 <main id="main-content" class="page-container auth-page">
 
-    <a href="<?= htmlspecialchars($backUrl ?? '/', ENT_QUOTES, 'UTF-8') ?>" class="auth-back-link">&larr; Torna indietro</a>
+    <a href="<?= htmlspecialchars($backUrl ?? u('/'), ENT_QUOTES, 'UTF-8') ?>" class="auth-back-link">&#8592; Torna indietro</a>
 
     <h1 class="auth-title">CatHome</h1>
     <p class="auth-subtitle">Crea il tuo account</p>
@@ -28,7 +28,7 @@
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="/registrazione" novalidate>
+            <form method="POST" action="<?= u('/registrazione') ?>">
 
                 <div class="login-field">
                     <label for="username">Username</label>
@@ -36,9 +36,10 @@
                         type="text"
                         id="username"
                         name="username"
+                        maxlength="30"
                         value="<?= htmlspecialchars($old['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="username"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -48,9 +49,10 @@
                         type="text"
                         id="nome"
                         name="nome"
+                        maxlength="50"
                         value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="given-name"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -60,9 +62,10 @@
                         type="text"
                         id="cognome"
                         name="cognome"
+                        maxlength="50"
                         value="<?= htmlspecialchars($old['cognome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="family-name"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -72,9 +75,10 @@
                         type="email"
                         id="email"
                         name="email"
+                        maxlength="100"
                         value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="email"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -84,8 +88,9 @@
                         type="password"
                         id="password"
                         name="password"
+                        minlength="8"
                         autocomplete="new-password"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -95,8 +100,9 @@
                         type="password"
                         id="conferma_password"
                         name="conferma_password"
+                        minlength="8"
                         autocomplete="new-password"
-                        required
+                        required="required"
                     />
                 </div>
 
@@ -107,10 +113,10 @@
             <hr class="auth-divider"/>
 
             <p class="auth-footer-text">
-                Hai già un account? <a href="/login" class="auth-link">Accedi</a>
+                Hai già un account? <a href="<?= u('/login') ?>" class="auth-link">Accedi</a>
             </p>
 
-            <img src="media/images/cat-peek.png" alt="" class="auth-cat-peek"/>
+            <img src="<?= u('/media/images/cat-peek.png') ?>" alt="" class="auth-cat-peek"/>
 
         </div>
     </div>

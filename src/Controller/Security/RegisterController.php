@@ -13,7 +13,7 @@ class RegisterController
     public function __invoke(): void
     {
         if (Authenticator::check()) {
-            header('Location: /');
+            header('Location: ' . u('/'));
             exit;
         }
 
@@ -26,7 +26,7 @@ class RegisterController
         $errors = $_SESSION['register_errors'] ?? [];
         $old    = $_SESSION['register_old'] ?? [];
         unset($_SESSION['register_errors'], $_SESSION['register_old']);
-        $backUrl = $_SESSION['auth_back_url'] ?? '/';
+        $backUrl = $_SESSION['auth_back_url'] ?? u('/');
         
         echo View::render('security/register.php', [
             'pageTitle'        => 'Registrati',
@@ -39,12 +39,12 @@ class RegisterController
 
     private function handlePost(): void
     {
-        $username     = trim($_POST['username'] ?? '');
-        $nome         = trim($_POST['nome'] ?? '');
-        $cognome      = trim($_POST['cognome'] ?? '');
-        $email        = trim($_POST['email'] ?? '');
-        $password     = $_POST['password'] ?? '';
-        $confPassword = $_POST['conferma_password'] ?? '';
+        $username     = $this->text($_POST['username'] ?? null);
+        $nome         = $this->text($_POST['nome'] ?? null);
+        $cognome      = $this->text($_POST['cognome'] ?? null);
+        $email        = $this->text($_POST['email'] ?? null);
+        $password     = $this->rawString($_POST['password'] ?? null);
+        $confPassword = $this->rawString($_POST['conferma_password'] ?? null);
 
         $errors = [];
         $old    = compact('username', 'nome', 'cognome', 'email');
@@ -53,8 +53,32 @@ class RegisterController
             $errors[] = 'Tutti i campi sono obbligatori.';
         }
 
+        // mb_strlen e non strlen: le colonne contano caratteri, non byte. Senza questi limiti
+        // l'INSERT fallisce con mysqli_sql_exception (il DB gira in STRICT_TRANS_TABLES)
+        if (empty($errors)) {
+            if (mb_strlen($username) > 30) {
+                $errors[] = 'L\'username non può superare i 30 caratteri.';
+            }
+            if (mb_strlen($nome) > 50) {
+                $errors[] = 'Il nome non può superare i 50 caratteri.';
+            }
+            if (mb_strlen($cognome) > 50) {
+                $errors[] = 'Il cognome non può superare i 50 caratteri.';
+            }
+            if (mb_strlen($email) > 100) {
+                $errors[] = 'L\'email non può superare i 100 caratteri.';
+            }
+        }
+
         if (empty($errors) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Email non valida.';
+        }
+
+        // stessa soglia del cambio password nel profilo, presa dalla stessa costante: senza
+        // questo ci si poteva registrare con 'a' e poi non riuscire più a cambiare la password.
+        // Nessun massimo: la colonna contiene l'hash Argon2id, non la password in chiaro
+        if (empty($errors) && mb_strlen($password) < ProfileEditController::MIN_PASSWORD_LENGTH) {
+            $errors[] = 'La password deve essere di almeno ' . ProfileEditController::MIN_PASSWORD_LENGTH . ' caratteri.';
         }
 
         if (empty($errors) && $password !== $confPassword) {
@@ -74,7 +98,7 @@ class RegisterController
         if (!empty($errors)) {
             $_SESSION['register_errors'] = $errors;
             $_SESSION['register_old']    = $old;
-            header('Location: /registrazione');
+            header('Location: ' . u('/registrazione'));
             exit;
         }
 
@@ -88,7 +112,7 @@ class RegisterController
 
         $repo->create($user);
 
-        header('Location: /login?registered=1');
+        header('Location: ' . u('/login') . '?registered=1');
         exit;
     }
 
@@ -103,14 +127,27 @@ class RegisterController
 
         if ($referer !== '' && str_contains($referer, $host)) {
             $path = parse_url($referer, PHP_URL_PATH);
-            if ($path !== '/login' && $path !== '/registrazione') {
+            if ($path !== u('/login') && $path !== u('/registrazione')) {
                 $_SESSION['auth_back_url'] = $referer;
                 return;
             }
         }
 
         if (!isset($_SESSION['auth_back_url'])) {
-            $_SESSION['auth_back_url'] = '/';
+            $_SESSION['auth_back_url'] = u('/');
         }
+    }
+
+    // is_string: con username[]=x il POST produce un array e trim() andrebbe in errore fatale
+    private function text(mixed $value): string
+    {
+        return is_string($value) ? trim($value) : '';
+    }
+
+    // niente trim: tagliare gli spazi di una password ne cambierebbe il valore. is_string basta
+    // a impedire il TypeError di password_hash() se password/conferma_password arrivano come array
+    private function rawString(mixed $value): string
+    {
+        return is_string($value) ? $value : '';
     }
 }

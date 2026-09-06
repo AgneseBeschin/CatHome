@@ -11,7 +11,7 @@ class LoginController
     public function __invoke(): void
     {
         if (Authenticator::check()) {
-            header('Location: /');
+            header('Location: ' . u('/'));
             exit;
         }
 
@@ -27,7 +27,7 @@ class LoginController
 
         $success = isset($_GET['registered']) ? 'Registrazione completata. Accedi con le tue credenziali.' : null;
 
-        $backUrl = $_SESSION['auth_back_url'] ?? '/';
+        $backUrl = $_SESSION['auth_back_url'] ?? u('/');
 
         echo View::render('security/login.php', [
             'pageTitle'        => 'Accedi',
@@ -40,25 +40,25 @@ class LoginController
 
     private function handlePost(): void
     {
-        $email    = trim($_POST['email'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $email    = $this->text($_POST['email'] ?? null);
+        $password = $this->rawString($_POST['password'] ?? null);
 
         if ($email === '' || $password === '') {
             $_SESSION['login_error'] = 'Compila tutti i campi.';
-            header('Location: /login');
+            header('Location: ' . u('/login'));
             exit;
         }
 
         $authenticator = new Authenticator();
         if ($authenticator->attempt($email, $password)) {
-            $targetUrl = $_SESSION['auth_back_url'] ?? '/';
+            $targetUrl = $_SESSION['auth_back_url'] ?? u('/');
             unset($_SESSION['auth_back_url']);
             header('Location: ' . $targetUrl);
             exit;
         }
 
         $_SESSION['login_error'] = 'Credenziali non valide.';
-        header('Location: /login');
+        header('Location: ' . u('/login'));
         exit;
     }
 
@@ -73,14 +73,27 @@ class LoginController
 
         if ($referer !== '' && str_contains($referer, $host)) {
             $path = parse_url($referer, PHP_URL_PATH);
-            if ($path !== '/login' && $path !== '/registrazione') {
+            if ($path !== u('/login') && $path !== u('/registrazione')) {
                 $_SESSION['auth_back_url'] = $referer;
                 return;
             }
         }
 
         if (!isset($_SESSION['auth_back_url'])) {
-            $_SESSION['auth_back_url'] = '/';
+            $_SESSION['auth_back_url'] = u('/');
         }
+    }
+
+    // is_string: con email[]=x il POST produce un array e trim() andrebbe in errore fatale
+    private function text(mixed $value): string
+    {
+        return is_string($value) ? trim($value) : '';
+    }
+
+    // niente trim: tagliare gli spazi di una password ne cambierebbe il valore. is_string basta
+    // a impedire il TypeError di Authenticator::attempt() se password arriva come array
+    private function rawString(mixed $value): string
+    {
+        return is_string($value) ? $value : '';
     }
 }

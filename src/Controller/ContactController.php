@@ -66,9 +66,8 @@ class ContactController
             ];
         }
 
-        if (!empty($_GET['subject'])) {
-            $subject = trim($_GET['subject']);
-            
+        $subject = $this->text($_GET['subject'] ?? null);
+        if ($subject !== '') {
             if (str_starts_with($subject, 'Info ')) {
                 $catName = trim(substr($subject, 5));
 
@@ -77,7 +76,7 @@ class ContactController
 
                 // se il gatto non esiste o non è disponibile, reindirizza a /gatti
                 if ($cat === null || $cat->getStatus() !== ListingStatus::Available) {
-                    header('Location: /gatti');
+                    header('Location: ' . u('/gatti'));
                     exit;
                 }
             }
@@ -99,11 +98,11 @@ class ContactController
 
     private function handlePost(bool $isLoggedIn, ?User $account): void
     {
-        $nome      = trim($_POST['nome'] ?? '');
-        $cognome   = trim($_POST['cognome'] ?? '');
-        $email     = trim($_POST['email'] ?? '');
-        $telefono  = trim($_POST['telefono'] ?? '');
-        $messaggio = trim($_POST['messaggio'] ?? '');
+        $nome      = $this->text($_POST['nome'] ?? null);
+        $cognome   = $this->text($_POST['cognome'] ?? null);
+        $email     = $this->text($_POST['email'] ?? null);
+        $telefono  = $this->text($_POST['telefono'] ?? null);
+        $messaggio = $this->text($_POST['messaggio'] ?? null);
 
         $old = compact('nome', 'cognome', 'email', 'telefono', 'messaggio');
 
@@ -121,6 +120,29 @@ class ContactController
 
             if ($messaggio === '') {
                 $errors[] = 'Scrivi un messaggio prima di inviare.';
+            }
+        }
+
+        // mb_strlen e non strlen: le colonne contano caratteri, non byte. Senza questi limiti
+        // l'INSERT fallisce con mysqli_sql_exception (il DB gira in STRICT_TRANS_TABLES)
+        if (empty($errors)) {
+            if (mb_strlen($nome) > 50) {
+                $errors[] = 'Il nome non può superare i 50 caratteri.';
+            }
+            if (mb_strlen($cognome) > 50) {
+                $errors[] = 'Il cognome non può superare i 50 caratteri.';
+            }
+            if (mb_strlen($email) > 100) {
+                $errors[] = 'L\'email non può superare i 100 caratteri.';
+            }
+            if (mb_strlen($messaggio) > 2000) {
+                $errors[] = 'Il messaggio non può superare i 2000 caratteri.';
+            }
+            // stesso criterio del profilo (ProfileEditController::validateFields): campo
+            // facoltativo per l'utente autenticato, quindi si valida solo se compilato.
+            // Il {6,20} copre anche il limite della colonna varchar(20)
+            if ($telefono !== '' && !preg_match('/^[0-9+\s().\/-]{6,20}$/', $telefono)) {
+                $errors[] = 'Il telefono può contenere solo cifre e i simboli + ( ) . / -, da 6 a 20 caratteri.';
             }
         }
 
@@ -149,7 +171,13 @@ class ContactController
 
         (new LeadRepository())->insert($lead);
 
-        header('Location: /contatti?success=1');
+        header('Location: ' . u('/contatti') . '?success=1');
         exit;
+    }
+
+    // is_string: un campo mandato come nome[]=x/subject[]=x produce un array e trim() andrebbe in errore fatale
+    private function text(mixed $value): string
+    {
+        return is_string($value) ? trim($value) : '';
     }
 }
