@@ -14,7 +14,7 @@ class IndexController
     public function __invoke(): void
     {
         if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-            header('Location: /gatti');
+            header('Location: ' . u('/gatti'));
             exit;
         }
 
@@ -25,7 +25,7 @@ class IndexController
 
         $cat = $catListingRepository->getCatById($id);
         if (!$cat) {
-            header('Location: /gatti');
+            header('Location: ' . u('/gatti'));
             exit;
         }
 
@@ -44,7 +44,7 @@ class IndexController
             $relatedPhotos[$relatedCat->getId()] = $photoRepository->getPhotosByCat($relatedCat->getId());
         }
 
-        $galleryData = array_map(fn($p) => ['path' => $p->getPath(), 'alt_text' => $p->getAltText()], $photos);
+        $galleryData = array_map(fn($p) => ['path' => u($p->getPath()), 'alt_text' => $p->getAltText()], $photos);
         $galleryJson = htmlspecialchars(json_encode($galleryData), ENT_QUOTES, 'UTF-8');
         $isAvailable = $cat->getStatus() === ListingStatus::Available;
 

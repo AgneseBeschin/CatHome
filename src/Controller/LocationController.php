@@ -10,7 +10,7 @@ class LocationController
     public function __invoke(): void
     {
         $breadcrumbs = [
-            ['href' => '/', 'label' => 'Home'],
+            ['href' => u('/'), 'label' => 'Home'],
             ['href' => '', 'label' => 'Dove puoi trovarci'],
         ];
 

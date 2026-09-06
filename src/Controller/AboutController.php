@@ -10,7 +10,7 @@ class AboutController
     public function __invoke(): void
     {
         $breadcrumbs = [
-            ['href' => '/', 'label' => 'Home'],
+            ['href' => u('/'), 'label' => 'Home'],
             ['href' => '', 'label' => 'Il Gattile'],
         ];
 

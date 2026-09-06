@@ -19,7 +19,6 @@ class HomepageController
             $photos[$adoptedCat->getId()] = $photoRepository->getPhotosByCat($adoptedCat->getId());
         }
 
-        // Output Finale
         echo View::render('homepage.php', [
             'cats' => $adoptedCats,
             'photos' => $photos,

@@ -68,6 +68,20 @@ class UserRepository
         return $count > 0;
     }
 
+    /**
+     * `cf` è UNIQUE ma ammette più NULL: due stringhe vuote invece collidono,
+     * quindi i campi facoltativi lasciati in bianco vanno salvati come NULL.
+     */
+    public function existsByTaxCode(string $taxCode, int $excludeId): bool
+    {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM utente WHERE cf = ? AND id <> ?");
+        $stmt->bind_param("si", $taxCode, $excludeId);
+        if (!$stmt->execute()) return false;
+        $count = (int) $stmt->get_result()->fetch_row()[0];
+        $stmt->close();
+        return $count > 0;
+    }
+
     public function count(): int
     {
         $result = $this->db->query("SELECT COUNT(*) FROM utente");
@@ -90,6 +104,34 @@ class UserRepository
         $id = (int) $this->db->insert_id;
         $stmt->close();
         return $id;
+    }
+
+    /** Aggiorna solo i campi che il profilo lascia modificare: username, email e ruolo restano invariati. */
+    public function update(User $user): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE utente SET nome = ?, cognome = ?, data_nascita = ?, telefono = ?, cf = ?, num_famiglia = ? WHERE id = ?"
+        );
+        $nome        = $user->getName();
+        $cognome     = $user->getSurname();
+        $dataNascita = $user->getBirthDate()?->format('Y-m-d');
+        $telefono    = $user->getTelephone();
+        $cf          = $user->getTaxCode();
+        $numFamiglia = $user->getFamilyMembers();
+        $id          = $user->getId();
+        $stmt->bind_param("sssssii", $nome, $cognome, $dataNascita, $telefono, $cf, $numFamiglia, $id);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
+    }
+
+    public function updatePassword(int $id, string $hashedPassword): bool
+    {
+        $stmt = $this->db->prepare("UPDATE utente SET password = ? WHERE id = ?");
+        $stmt->bind_param("si", $hashedPassword, $id);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
     }
 
     private function mapRowToUser(array $row): User

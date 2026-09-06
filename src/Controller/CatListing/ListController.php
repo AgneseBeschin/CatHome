@@ -41,7 +41,7 @@ class ListController
         ], $fullCatalog);
 
         $breadcrumbs = [
-            ['href' => '/', 'label' => 'Home'],
+            ['href' => u('/'), 'label' => 'Home'],
             ['href' => '', 'label' => 'I nostri gatti'],
         ];
 
@@ -73,9 +73,9 @@ class ListController
                 'age'       => CatListingPresenter::calculateAge($cat->getBirthDate()),
                 'size'      => $cat->getSize()?->value ?? null,
                 'fur'       => $cat->getFurLength()?->value ?? null,
-                'photo'     => $firstPhoto?->getPath() ?? '/media/images/default-cat.jpg',
+                'photo'     => u($firstPhoto?->getPath() ?? '/media/images/default-cat.jpg'),
                 'photo_alt' => $firstPhoto?->getAltText() ?? '',
-                'url'       => '/dettaglio-gatto?id=' . $cat->getId(),
+                'url'       => u('/dettaglio-gatto') . '?id=' . $cat->getId(),
             ];
         }, $cats);
 
@@ -93,6 +93,9 @@ class ListController
             'size' => $_GET['size'] ?? '',
         ];
 
-        return array_filter(array_map('trim', $filters), fn($value) => $value !== '');
+        // is_string: con ?breed[]=x la query string produce un array e trim() andrebbe in errore fatale
+        $filters = array_map(fn($value) => is_string($value) ? trim($value) : '', $filters);
+
+        return array_filter($filters, fn($value) => $value !== '');
     }
 }

@@ -9,7 +9,7 @@ class LogoutController
     public function __invoke(): void
     {
         Authenticator::logout();
-        header('Location: /');
+        header('Location: ' . u('/'));
         exit;
     }
 }
