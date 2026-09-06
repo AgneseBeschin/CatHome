@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // rimozione dei link circolari: un link che punta alla pagina corrente
     // perde l'href e viene marcato come pagina corrente per gli screen reader
-    document.querySelectorAll('a[href]').forEach(function(link) {
+    document.querySelectorAll('header a[href], footer a[href]').forEach(function(link) {
         if (link.hash || link.origin !== window.location.origin) {
             return;
         }

@@ -612,6 +612,10 @@ footer {
     color: #666;
 }
 
+.reset-filter-action:hover, .reset-filter-action:focus {
+    color: var(--primary-text);
+}
+
 /* --- GRIGLIA CARD --- */
 .cats-collection {
     display: grid;
