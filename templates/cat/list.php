@@ -20,7 +20,7 @@ require __DIR__ . '/../partials/_header.php'
         </div>
 
         <aside class="filters-toolbar" aria-label="Filtri di ricerca">
-            <form action="" method="GET" class="filter-container">
+            <form action="" method="GET" class="filter-container" data-results=".cats-collection-section">
 
                 <div class="filter-group">
                     <label for="breed">Razza</label>
@@ -74,7 +74,7 @@ require __DIR__ . '/../partials/_header.php'
 
                 <div class="filter-actions">
                     <button type="submit" class="btn-filter-action">Cerca</button>
-                    <a href="/gatti" class="reset-filter-action">Resetta</a>
+                    <a href="<?= u('/gatti') ?>" class="reset-filter-action">Resetta</a>
                 </div>
             </form>
         </aside>

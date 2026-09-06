@@ -3,8 +3,8 @@
 use App\Presenter\CatListingPresenter;
 
 $breadcrumbs = [
-    ['href' => '/',      'label' => 'Home'],
-    ['href' => '/gatti', 'label' => 'I nostri gatti'],
+    ['href' => u('/'),      'label' => 'Home'],
+    ['href' => u('/gatti'), 'label' => 'I nostri gatti'],
     ['href' => '',       'label' => $cat->getName()],
 ];
 
@@ -28,7 +28,7 @@ $hasMicrochip = $cat->isHasMicrochip();
                  aria-label="Galleria foto di <?= htmlspecialchars($cat->getName()) ?>">
                 <div class="image-frame">
                     <img id="mainCatImage"
-                         src="<?= htmlspecialchars($firstPhoto?->getPath() ?? '/media/images/default-cat.jpg') ?>"
+                         src="<?= htmlspecialchars(u($firstPhoto?->getPath() ?? '/media/images/default-cat.jpg')) ?>"
                          alt="<?= htmlspecialchars($firstPhoto?->getAltText() ?? '') ?>"
                          class="detail-img"/>
                 </div>
@@ -144,8 +144,8 @@ $hasMicrochip = $cat->isHasMicrochip();
 
             <div class="detail-actions-sidebar">
                 <?php if ($isAvailable): ?>
-                <a href="/adotta?id=<?= $cat->getId() ?>" class="btn-adopt">Adotta ora</a>
-                <a href="/contatti?subject=Info+<?= urlencode($cat->getName()) ?>" class="btn-info">Richiedi più informazioni</a>
+                <a href="<?= u('/adotta') ?>?id=<?= $cat->getId() ?>" class="btn-adopt">Adotta ora</a>
+                <a href="<?= u('/contatti') ?>?subject=Info+<?= urlencode($cat->getName()) ?>" class="btn-info">Richiedi più informazioni</a>
                 <?php else: ?>
                     <p>Questo micio ha già trovato una casa!</p>
                 <?php endif; ?>

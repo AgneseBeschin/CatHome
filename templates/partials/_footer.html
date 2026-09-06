@@ -15,11 +15,11 @@
         <div class="footer-col">
             <h3>Menu</h3>
             <ul>
-                <li><a href="/" lang="en">Homepage</a></li>
-                <li><a href="/gatti">I nostri gatti</a></li>
-                <li><a href="/chi-siamo">Chi siamo</a></li>
-                <li><a href="/dona">Dona ora</a></li>
-                <li><a href="/dove-trovarci">Dove puoi trovarci</a></li>
+                <li><a href="<?= u('/') ?>" lang="en">Homepage</a></li>
+                <li><a href="<?= u('/gatti') ?>">I nostri gatti</a></li>
+                <li><a href="<?= u('/chi-siamo') ?>">Chi siamo</a></li>
+                <li><a href="<?= u('/dona') ?>">Dona ora</a></li>
+                <li><a href="<?= u('/dove-trovarci') ?>">Dove puoi trovarci</a></li>
             </ul>
         </div>
 
@@ -28,7 +28,7 @@
             <ul>
                 <li>Tel: <a href="tel:+393334444222">+39 333 4444 222</a></li>
                 <li><span lang="en">Mail</span>: <a href="mailto:info@cathome.it">info@cathome.it</a></li>
-                <li><a href="/contatti">Inviaci un messaggio</a></li>
+                <li><a href="<?= u('/contatti') ?>">Inviaci un messaggio</a></li>
             </ul>
         </div>
 
@@ -42,7 +42,7 @@
     </div>
 
     <div class="footer-bottom">
-        <p>&copy; 2025 CatHome. <span lang="en">All rights reserved.</span></p>
+        <p>&#169; 2025 CatHome. <span lang="en">All rights reserved.</span></p>
 
         <div class="footer-social">
             <a href="https://www.facebook.com/profile.php?id=100069744247180" class="social-icon" aria-label="Facebook">
@@ -58,10 +58,10 @@
     </div>
 </footer>
 
-<script src="/assets/js/main.js"></script>
-<script src="/assets/js/menu.js"></script>
-<script src="/assets/js/filtri.js"></script>
-<script src="/assets/js/carousel.js"></script>
+<script src="<?= u('/assets/js/main.js') ?>"></script>
+<script src="<?= u('/assets/js/menu.js') ?>"></script>
+<script src="<?= u('/assets/js/filtri.js') ?>"></script>
+<script src="<?= u('/assets/js/carousel.js') ?>"></script>
 
 </body>
 </html>

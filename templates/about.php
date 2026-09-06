@@ -28,14 +28,14 @@ require 'partials/_header.php'
                 solo obiettivo: trovare a ogni gatto la famiglia giusta.
             </p>
 
-            <a href="/gatti" class="btn-hero">
+            <a href="<?= u('/gatti') ?>" class="btn-hero">
                 <span class="icon" aria-hidden="true"><?= IconProvider::get('cat') ?></span>
                 Vedi i nostri gatti
             </a>
         </div>
 
         <div class="hero-image-container">
-            <img src="media/images/hero-cat.jpg" alt="Primo piano di un gatto che guarda in camera" class="hero-img"/>
+            <img src="<?= u('/media/images/hero-cat.jpg') ?>" alt="Primo piano di un gatto che guarda in camera" class="hero-img"/>
         </div>
 
     </section>

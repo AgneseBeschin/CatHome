@@ -20,14 +20,14 @@ require __DIR__ . '/../partials/_header.php';
                 <span class="stat-card-icon"><?= IconProvider::get('cat') ?></span>
                 <p class="stat-card-label">Gatti in cerca di casa</p>
                 <p class="stat-card-value"><?= $availableCatsCount ?></p>
-                <a href="/admin/gatti" class="stat-card-cta">Vedi lista &rarr;</a>
+                <a href="<?= u('/admin/gatti') ?>?status=disponibile" class="stat-card-cta">Vedi lista &#8594;</a>
             </div>
 
             <div class="stat-card stat-card--requests">
                 <span class="stat-card-icon"><?= IconProvider::get('mail') ?></span>
                 <p class="stat-card-label">Richieste di contatto</p>
                 <p class="stat-card-value"><?= $leadsCount ?></p>
-                <a href="/admin/contatti" class="stat-card-cta">Vedi lista &rarr;</a>
+                <a href="<?= u('/admin/contatti') ?>" class="stat-card-cta">Vedi lista &#8594;</a>
             </div>
         </div>
 

@@ -1,27 +1,56 @@
-<?php 
+<?php
+
+use App\Enum\HeaderItem;
+
 $pageTitle = 'Pagina non trovata';
 
+$headerActiveItem = HeaderItem::Home;
+
 $breadcrumbs = [
-    ['href' => '/', 'label' => 'Home'],
+    ['href' => u('/'), 'label' => 'Home'],
     ['href' => '',  'label' => 'Pagina non trovata'],
 ];
 
-require 'partials/_header.php'; 
+require 'partials/_header.php';
 ?>
 
-<main id="main-content" class="page-container">
+<main id="main-content" class="page-container error-page">
 
-    <h1 class="hero-title">Errore 404, Pagina non trovata</h1>
-    <h2>
-        Ci dispiace, la pagina che stai cercando <span class="text-accent">non esiste</span>, è stata <span class="text-accent">rimossa</span> o l'<span class="text-accent">indirizzo inserito non è corretto</span>.
-    </h2>
+    <div class="error-figure">
+        <span class="error-code" aria-hidden="true">404</span>
+        <img src="<?= u('/media/images/cat-peek.png') ?>" alt="" class="error-cat-peek"/>
+    </div>
 
-    <p>Se hai digitato l'indirizzo manualmente, assicurati di averlo scritto correttamente.</p>
-    <p>Se hai seguito un link, <a href="/contatti">contattaci</a> per segnalare il problema.</p>
+    <h1 class="error-title">Questa pagina non c'è</h1>
 
-    <a href="/" class="btn-hero" aria-label="Torna alla pagina principale">
-        Torna alla <span lang="en">Homepage</span>
-    </a>
+    <p class="error-text">
+        L'indirizzo che hai aperto non esiste, oppure la pagina è stata spostata.
+        Se l'hai digitato a mano, controlla che sia scritto correttamente.
+    </p>
+
+    <nav class="error-links" aria-label="Pagine principali">
+        <a href="<?= u('/') ?>" class="error-link">
+            <span class="error-link-title">
+                <span class="error-link-label" lang="en">Homepage</span>
+                <svg class="error-link-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="error-link-text">Riparti dall'inizio</span>
+        </a>
+        <a href="<?= u('/gatti') ?>" class="error-link">
+            <span class="error-link-title">
+                <span class="error-link-label">I nostri gatti</span>
+                <svg class="error-link-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="error-link-text">Guarda chi cerca casa</span>
+        </a>
+        <a href="<?= u('/contatti') ?>" class="error-link">
+            <span class="error-link-title">
+                <span class="error-link-label">Contatti</span>
+                <svg class="error-link-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="error-link-text">Segnalaci il link rotto</span>
+        </a>
+    </nav>
 
 </main>
 
