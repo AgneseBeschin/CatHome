@@ -2475,7 +2475,7 @@ fieldset.adoption-field > legend {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #8a8f96;
+    color: var(--footer-bg);
 }
 
 .bank-details dd {
